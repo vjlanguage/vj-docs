@@ -30,3 +30,35 @@ func main() -> int {
     return 0
 }
 ```
+
+## 匹配数组前缀
+
+带 `...tail` 的 `match` 分支可匹配长度不小于指定前缀的数组；数组太短时会尝试下一个分支。示例输出 `15`。
+
+```vj
+import io from "std.io"
+import string from "std.string"
+
+func main() -> int {
+    let total = match [4, 5, 6] {
+        [head, ...tail] => head + tail[0] + tail[1],
+        _ => 0,
+    }
+    let empty = match [4] {
+        [head, ...tail] => tail.length,
+        _ => -1,
+    }
+    let short = match [4] {
+        [a, b, ...tail] => -1,
+        _ => 7,
+    }
+    let literal = match [3, 8] {
+        [4, ...tail] => -1,
+        [3, ...tail] => tail[0],
+        _ => 0,
+    }
+    assert(total == 15 && empty == 0 && short == 7 && literal == 8, "array rest match")
+    io.print(string.fromInt(total))
+    return 0
+}
+```
