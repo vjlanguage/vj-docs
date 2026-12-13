@@ -12,8 +12,8 @@ title: "std.encoding"
 func decode(bytes: Bytes, charset: string) -> string?
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `decode`
 
-Decode text, replacing malformed Unicode and stripping one initial BOM. Supports UTF-8, UTF-16, UTF-16LE, UTF-16BE, Latin-1, and Windows-1252. Returns null for an unknown charset.
+解码文本，替换格式错误的 Unicode 并移除开头的一个 BOM。支持 UTF-8、UTF-16、UTF-16LE、UTF-16BE、Latin-1 和 Windows-1252；字符集未知时返回 `null`。

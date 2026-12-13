@@ -14,8 +14,8 @@ type UncaughtExceptionHandler = func(any, string) -> void
 func onUncaughtException(handler: UncaughtExceptionHandler) -> bool
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `onUncaughtException`
 
-Add a listener for failures from detached event-loop callbacks. Listeners run in registration order and receive the original thrown value and the Node event origin.
+为分离的事件循环回调失败添加监听器。监听器按注册顺序运行，接收原始抛出值和 Node 事件来源。

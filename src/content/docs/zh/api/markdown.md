@@ -12,8 +12,8 @@ title: "std.markdown"
 func renderHtml(source: string) -> string
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `renderHtml`
 
-Render the VJ Markdown profile to HTML with raw HTML and unsafe schemes removed.
+将 VJ Markdown 语法渲染为 HTML，并移除原始 HTML 和不安全的 URL 协议。

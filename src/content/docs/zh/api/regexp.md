@@ -22,23 +22,23 @@ func source(expression: RegExp) -> string
 func flags(expression: RegExp) -> string
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `compile`
 
-Compile an ECMAScript pattern and flags. Invalid syntax throws a string.
+编译 ECMAScript 正则表达式及其标志；语法无效时抛出字符串。
 
 ### `exec`
 
-Match against the input. Global and sticky expressions update lastIndex. Positions are UTF-16 code unit offsets. When a match or capture splits a surrogate pair, codeUnits preserves the exact text and the display string uses U+FFFD for each isolated surrogate.
+匹配输入。全局和粘性表达式会更新 `lastIndex`；位置使用 UTF-16 代码单元偏移量。当匹配或捕获拆分代理对时，`codeUnits` 保留精确文本，显示字符串对每个孤立代理项使用 U+FFFD。
 
 ### `lastIndex`
 
-Get the lastIndex shared by all references to this expression.
+获取此表达式所有引用共享的 `lastIndex`。
 
 ### `source`
 
-Return the escaped source used by the ECMAScript source property.
+返回 ECMAScript `source` 属性使用的转义后源文本。
 
 
 ## 重导出的类型

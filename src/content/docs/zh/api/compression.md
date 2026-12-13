@@ -12,11 +12,11 @@ title: "std.compression"
 func inflate(bytes: Bytes, encoding: string, limitBytes: int) -> Inflation
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `inflate`
 
-Inflate gzip, zlib-wrapped deflate, Brotli, Zstandard, or identity data up to the byte limit. Status is 0 on success, 400 for invalid input, 413 over the limit, or 415 for an unknown encoding.
+在字节上限内解压 gzip、zlib 封装的 deflate、Brotli、Zstandard 或 identity 数据。状态 `0` 表示成功，`400` 表示输入无效，`413` 表示超出上限，`415` 表示编码未知。
 
 
 ## 重导出的类型

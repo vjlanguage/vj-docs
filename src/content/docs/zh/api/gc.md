@@ -56,8 +56,8 @@ func finalizersInvoked() -> int
 func exportReport() -> string
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `exportReport`
 
-Single-line JSON snapshot for benchmarks and bug reports (schema v1).
+用于基准测试和问题报告的单行 JSON 快照（模式 v1）。

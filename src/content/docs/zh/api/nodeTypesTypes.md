@@ -14,8 +14,8 @@ struct Value {
 }
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `Value`
 
-Opaque reference to the original JavaScript value owned by a Node host. Only the Node embedding provider may construct a usable value.
+指向 Node 宿主持有的原始 JavaScript 值的不透明引用；只有 Node 嵌入提供方可以构造可用值。

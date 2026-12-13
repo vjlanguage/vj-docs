@@ -40,67 +40,67 @@ func logError(value: Value) -> void
 func truncateNumber(value: Value) -> Value
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `getProperty`
 
-Read a property using JavaScript property lookup, including inherited properties and accessors. This operation requires a Node embedding host.
+使用 JavaScript 属性查找读取属性，包括继承属性和访问器；需要 Node 嵌入宿主。
 
 ### `callMethod`
 
-Call a JavaScript method with its original receiver and argument array. The operation requires a Node embedding host and returns a Node-backed value.
+使用原始接收者和参数数组调用 JavaScript 方法；需要 Node 嵌入宿主，并返回由 Node 持有的值。
 
 ### `callFunction`
 
-Calls a Node-backed function without a receiver and passes the supplied Node-backed argument array. The embedding host owns invocation semantics.
+不指定接收者调用 Node 持有的函数，并传入指定的 Node 参数数组；调用语义由嵌入宿主管理。
 
 ### `toString`
 
-Convert the wrapped JavaScript value using JavaScript String(value) semantics. This operation requires a Node embedding host.
+按 JavaScript `String(value)` 语义转换包装的值；需要 Node 嵌入宿主。
 
 ### `fromJson`
 
-Parse a JSON value into a reference owned by the current Node host. The operation requires a Node embedding host.
+将 JSON 值解析为当前 Node 宿主持有的引用；需要 Node 嵌入宿主。
 
 ### `setProperty`
 
-Assign a Node-backed property using JavaScript Reflect.set semantics. A rejected assignment throws a TypeError. The operation requires a Node embedding host.
+按 JavaScript `Reflect.set` 语义设置 Node 持有的属性；赋值被拒绝时抛出 `TypeError`，并且需要 Node 嵌入宿主。
 
 ### `createDictionary`
 
-Create a mutable object with no prototype.
+创建没有原型的可变对象。
 
 ### `isObject`
 
-Report whether the wrapped value is a non-null JavaScript object.
+判断包装的值是否为非空的 JavaScript 对象。
 
 ### `copyProperties`
 
-Apply JavaScript Object.assign(target, source) and return target.
+执行 JavaScript `Object.assign(target, source)` 并返回 `target`。
 
 ### `loadViewEngine`
 
-Resolve a Node view module by its extension and return its __express engine. The Node embedding host performs the require() and validates the export.
+根据扩展名解析 Node 视图模块并返回其 `__express` 引擎；Node 嵌入宿主执行 `require()` 并验证导出。
 
 ### `callFunctionWithCallback`
 
-Call a Node-style error-first callback function and return its result after the callback completes. The arguments value must be a JavaScript array.
+调用 Node 风格的错误优先回调函数，并在回调完成后返回结果；参数值必须是 JavaScript 数组。
 
 ### `stringify`
 
-Serialize a Node-backed value with JavaScript JSON.stringify semantics. Throws when JavaScript JSON.stringify does not produce a string.
+按 JavaScript `JSON.stringify` 语义序列化 Node 持有的值；结果不是字符串时抛出错误。
 
 ### `typeOf`
 
-Return the JavaScript typeof result without coercing or enumerating value.
+返回 JavaScript `typeof` 的结果，不强制转换或枚举该值。
 
 ### `logError`
 
-Schedule the native Node error log after the current event-loop turn.
+安排在当前事件循环轮次之后记录原生 Node 错误。
 
 ### `truncateNumber`
 
-Truncate a JavaScript Number toward zero and return the resulting Node value. The operation requires a JavaScript number and a Node embedding host.
+将 JavaScript Number 向零截断并返回结果对应的 Node 值；需要 JavaScript 数字和 Node 嵌入宿主。
 
 
 ## 重导出的类型

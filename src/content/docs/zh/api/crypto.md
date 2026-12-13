@@ -38,63 +38,63 @@ func bcryptVerify(password: string, hash: string) -> Task<bool>
 func ed25519KeypairHex() -> string
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `loadSigningKey`
 
-Validate and retain one seed/public-key pair in the process host.
+在进程宿主中验证并保留一对种子和公钥。
 
 ### `loadVerificationKey`
 
-Validate and retain one Ed25519 public key in the process host.
+在进程宿主中验证并保留一个 Ed25519 公钥。
 
 ### `signEd25519`
 
-Sign a UTF-8 message and return its unpadded base64url signature.
+签署 UTF-8 消息，返回无填充的 base64url 签名。
 
 ### `verifyEd25519`
 
-Verify a UTF-8 message and unpadded base64url Ed25519 signature.
+验证 UTF-8 消息及其无填充 base64url Ed25519 签名。
 
 ### `hmacSha256`
 
-Compute a binary HMAC-SHA256 tag with an arbitrary-length key.
+使用任意长度的密钥计算二进制 HMAC-SHA256 标签。
 
 ### `sha1Base64`
 
-Return the SHA-1 digest of UTF-8 text as unpadded standard base64 for HTTP entity tags.
+返回 UTF-8 文本的 SHA-1 摘要，使用无填充的标准 base64 编码，可用于 HTTP 实体标签。
 
 ### `sha1Base64Bytes`
 
-Unpadded Base64 encoding of the SHA-1 digest of binary bytes.
+返回二进制字节的 SHA-1 摘要，使用无填充的 Base64 编码。
 
 ### `sha256Hex`
 
-Return the lowercase hexadecimal SHA-256 digest of UTF-8 text.
+返回 UTF-8 文本的 SHA-256 摘要，采用小写十六进制编码。
 
 ### `randomToken`
 
-Return cryptographically secure random bytes encoded as unpadded base64url.
+返回密码学安全随机字节，使用无填充 base64url 编码。
 
 ### `uuid`
 
-Return an RFC 4122 version 4 UUID generated from the operating system RNG.
+使用操作系统随机数生成器生成 RFC 4122 第 4 版 UUID。
 
 ### `base64UrlEncode`
 
-Encode UTF-8 text using unpadded base64url.
+使用无填充 base64url 编码 UTF-8 文本。
 
 ### `base64UrlDecode`
 
-Decode unpadded base64url as UTF-8 text, or return null for invalid input.
+将无填充 base64url 解码为 UTF-8 文本；输入无效时返回 `null`。
 
 ### `bcryptVerify`
 
-Verify a bcrypt password hash asynchronously on the bounded host worker pool.
+在有界宿主工作线程池中异步验证 bcrypt 密码哈希。
 
 ### `ed25519KeypairHex`
 
-Generate an Ed25519 keypair as `publicHex|seedAndPublicHex` using the OS RNG.
+使用操作系统随机数生成器生成 Ed25519 密钥对，格式为 `publicHex|seedAndPublicHex`。
 
 
 ## 重导出的类型
