@@ -31,32 +31,32 @@ func serve(config: ServerConfig, routes: [Route]) -> Task<void>
 func serveWithMiddleware( config: ServerConfig, routes: [Route], middleware: [Middleware], ) -> Task<void>
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `PathParameter`
 
-One named value extracted from a dynamic path segment.
+从动态路径段提取的一个具名值。
 
 ### `RouteHandler`
 
-A VJ-owned handler receives the matched path parameters as owned values.
+VJ 应用持有的处理函数以自有值接收匹配到的路径参数。
 
 ### `Middleware`
 
-Wrap a complete request handler with reusable request/response behavior.
+包装完整请求处理函数，提供可复用的请求和响应处理行为。
 
 ### `Route`
 
-One method and path pattern mapping owned by the VJ application.
+VJ 应用持有的一条 HTTP 方法与路径模式映射。
 
 ### `parameter`
 
-Return one path parameter or an empty string when the name is absent. Matched parameter segments cannot be empty, so the absence value is unique.
+返回指定路径参数；名称不存在时返回空字符串。匹配的参数段不能是空字符串，因此可以用空值表示不存在。
 
 ### `serve`
 
-Compile and run a VJ-owned method and path-pattern table through HTTP.
+编译 VJ 应用持有的方法与路径模式表，并通过 HTTP 运行。
 
 ### `serveWithMiddleware`
 
-Compile routes, wrap the complete router in middleware, and serve HTTP. Middleware is listed outermost-first and applies to both matched routes and router-generated responses such as 404s.
+编译路由，用中间件包装完整路由器并提供 HTTP 服务。中间件按从最外层到最内层的顺序列出，同时作用于匹配路由和路由器生成的响应，例如 404。

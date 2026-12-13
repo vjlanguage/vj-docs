@@ -42,71 +42,71 @@ func commit(transaction: Transaction) -> Task<void>
 func rollback(transaction: Transaction) -> Task<void>
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `open`
 
-Open a SQLite database and create its bounded pool.
+打开 SQLite 数据库并创建有界连接池。
 
 ### `query`
 
-Execute a parameterized query and return detached rows as dynamic values.
+执行参数化查询，以独立值的形式返回结果行。
 
 ### `querySync`
 
-Execute a bounded read synchronously on the current execution owner. This contract never creates a Task; writes and transactions remain async.
+在当前执行所有者上同步执行有界读取；此操作不创建 `Task`，写入和事务仍为异步操作。
 
 ### `observeRevision`
 
-Observe external commits on this database's fixed connection. A null means a synchronous observation is unavailable.
+在数据库的固定连接上观察外部提交；`null` 表示无法同步观察。
 
 ### `queryOrNull`
 
-Execute a read where the caller explicitly handles database failure as null. Use query when the failure must reject the task and remain visible.
+执行读取，将数据库失败映射为 `null` 交由调用方处理；若失败需要使任务拒绝并保持可见，请使用 `query`。
 
 ### `execute`
 
-Execute a parameterized statement and return its affected-row count.
+执行参数化语句并返回受影响的行数。
 
 ### `executeOrNull`
 
-Execute a write whose caller explicitly maps a database failure.
+执行写入，调用方显式处理映射后的数据库失败。
 
 ### `close`
 
-Close the pool and invalidate its capability after outstanding users finish.
+等待现有使用者结束后关闭连接池，并使其能力句柄失效。
 
 ### `executeBatchOrNull`
 
-Execute a batch of bound write statements in one transaction. SQL failure rolls back the batch and returns null.
+在一个事务中执行一批绑定参数的写入语句；SQL 失败时回滚并返回 `null`。
 
 ### `begin`
 
-Begin an isolated transaction that owns one pool connection until completion.
+开始隔离事务；事务完成前独占连接池中的一个连接。
 
 ### `queryTransaction`
 
-Query on the connection reserved by a transaction.
+在事务保留的连接上执行查询。
 
 ### `queryTransactionOrNull`
 
-Query while explicitly mapping SQL failure to null on the reserved connection. A null result keeps an active transaction available for explicit rollback.
+在事务保留的连接上查询，并将 SQL 失败映射为 `null`。返回 `null` 后活动事务仍可显式回滚。
 
 ### `executeTransaction`
 
-Execute on the connection reserved by a transaction.
+在事务保留的连接上执行语句。
 
 ### `executeTransactionOrNull`
 
-Execute on a transaction while returning null for a failure the caller maps.
+在事务中执行语句，并将调用方处理的失败映射为 `null`。
 
 ### `commit`
 
-Commit and consume a transaction capability.
+提交事务并消耗其能力句柄。
 
 ### `rollback`
 
-Roll back and consume a transaction capability.
+回滚事务并消耗其能力句柄。
 
 
 ## 重导出的类型
