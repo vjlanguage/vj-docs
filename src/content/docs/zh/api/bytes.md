@@ -24,24 +24,32 @@ func contains(value: Bytes, needle: Bytes) -> bool
 func containsAsciiIgnoreCase(value: Bytes, needle: string) -> bool
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `fromString`
 
-Encode a string as its UTF-8 byte sequence.
+将字符串编码为 UTF-8 字节序列。
 
 ### `len`
 
-Return the number of bytes in the sequence.
+返回序列中的字节数。
 
 ### `at`
 
-Read one byte as an integer in 0..255, or null when the index is outside the sequence.
+读取一个字节并返回 0 到 255 之间的整数；索引越界时返回 `null`。
 
 ### `slice`
 
-Copy a half-open byte range. Invalid ranges fail at the host boundary.
+复制半开区间内的字节；无效范围会在主机调用边界报错。
+
+### `startsWith`
+
+判断字节序列是否以指定前缀开头。
+
+### `contains`
+
+判断字节序列是否包含指定字节。
 
 ### `containsAsciiIgnoreCase`
 
-Search bytes for an ASCII text needle without requiring the payload to be UTF-8.
+在字节序列中忽略 ASCII 大小写搜索文本，无需整个序列是 UTF-8。

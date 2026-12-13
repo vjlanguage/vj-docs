@@ -42,6 +42,14 @@ Read one byte as an integer in 0..255, or null when the index is outside the seq
 
 Copy a half-open byte range. Invalid ranges fail at the host boundary.
 
+### `startsWith`
+
+Report whether the byte sequence begins with the given prefix.
+
+### `contains`
+
+Report whether the byte sequence contains the given bytes.
+
 ### `containsAsciiIgnoreCase`
 
 Search bytes for an ASCII text needle without requiring the payload to be UTF-8.

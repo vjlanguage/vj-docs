@@ -25,28 +25,28 @@ func positiveQueryInteger(value: string, fallback: int) -> int
 func decodePathSegment(segment: string) -> string?
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `QueryParameter`
 
-One decoded query item. Array order and duplicate names are preserved.
+一个解码后的查询项；数组保留原始顺序和重复名称。
 
 ### `parseQuery`
 
-Parse a raw form-urlencoded query string, with or without its leading '?'. '+' decodes to a space and percent-encoded bytes decode as UTF-8.
+解析原始表单编码查询字符串，可包含或省略开头的 `?`。`+` 解码为空格，百分号编码的字节按 UTF-8 解码。
 
 ### `getAll`
 
-Return every value for a query name in source order.
+按原始顺序返回指定查询名称的所有值。
 
 ### `first`
 
-Return the first value or an empty string when the name is absent. Use getAll to distinguish an absent name from a present empty value.
+返回首个值；名称不存在时返回空字符串。使用 `getAll` 可区分名称不存在和存在但值为空。
 
 ### `positiveQueryInteger`
 
-Parse one positive decimal query value, or return the supplied fallback. Values follow JavaScript's safe-integer boundary used by the Node contract.
+将查询值解析为正十进制整数；无法解析时返回指定的默认值。取值范围遵循 Node 契约所用的 JavaScript 安全整数范围。
 
 ### `decodePathSegment`
 
-Decode one percent-encoded path segment without translating '+'. Malformed escapes or invalid UTF-8 return null.
+解码一个百分号编码的路径段，不转换 `+`。转义格式错误或 UTF-8 无效时返回 `null`。
