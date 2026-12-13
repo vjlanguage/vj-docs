@@ -62,3 +62,26 @@ func main() -> int {
     return 0
 }
 ```
+
+## 在循环中解构
+
+`for ... in` 循环可以对数组的每个元素进行模式绑定。这个开发版示例同时使用尾部数组和嵌套模式，输出 `21`。
+
+```vj
+import io from "std.io"
+import string from "std.string"
+
+func main() -> int {
+    let mut total = 0
+    for [head, ...tail] in [[1, 2, 3], [4, 5, 6]] {
+        total = total + head + tail[0] + tail[1]
+    }
+    let mut nestedTotal = 0
+    for [[first, ...rest], last] in [[[1, 2], [3]], [[4, 5], [6]]] {
+        nestedTotal = nestedTotal + first + rest[0] + last[0]
+    }
+    assert(total == 21 && nestedTotal == 21, "iteration destructuring")
+    io.print(string.fromInt(total))
+    return 0
+}
+```
