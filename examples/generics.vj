@@ -1,0 +1,12 @@
+import io from "std.io"
+import string from "std.string"
+
+func identity<T>(value: T) -> T {
+    return value
+}
+
+func main() -> int {
+    let value = identity<int>(42)
+    io.print(string.fromInt(value))
+    return 0
+}

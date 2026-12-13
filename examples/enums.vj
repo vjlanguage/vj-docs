@@ -1,0 +1,15 @@
+import io from "std.io"
+
+enum Message {
+    Empty,
+    Text(string),
+}
+
+func main() -> int {
+    let message = Message::Text("Hello, VJ!")
+    match message {
+        Message::Empty => { io.print("empty") },
+        Message::Text(text) => { io.print(text) },
+    }
+    return 0
+}

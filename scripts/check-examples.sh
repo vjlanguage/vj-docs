@@ -5,13 +5,17 @@ vj="${VJ_BIN:?Set VJ_BIN to the released vj executable}"
 case "$vj" in /*) ;; *) echo 'VJ_BIN must be an absolute path' >&2; exit 2;; esac
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-for example in hello functions branches loops values arrays structs exceptions results strings json bytes files async url datetime environment crypto; do
+for example in hello functions branches loops values arrays structs enums generics nullable lambdas exceptions results strings json bytes files async url datetime environment crypto; do
   case "$example" in
     hello) expected='Hello, VJ!' ;;
     functions) expected='42' ;;
     values) expected=$'7\n4' ;;
     arrays) expected=$'4\n8' ;;
     structs) expected='7' ;;
+    enums) expected='Hello, VJ!' ;;
+    generics) expected='42' ;;
+    nullable) expected='unknown' ;;
+    lambdas) expected='42' ;;
     exceptions) expected=$'caught\ncleanup' ;;
     results) expected='division by zero' ;;
     branches) expected='positive' ;;

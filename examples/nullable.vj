@@ -1,0 +1,12 @@
+import io from "std.io"
+
+func lookup(found: bool) -> string? {
+    if found { return "VJ" }
+    return null
+}
+
+func main() -> int {
+    let name = lookup(false) ?? "unknown"
+    io.print(name)
+    return 0
+}
