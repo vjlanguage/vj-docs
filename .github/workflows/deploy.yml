@@ -32,6 +32,7 @@ jobs:
           tar -xzf vj-v1.0.0-rc.2-linux-x86_64.tar.gz
           export VJ_BIN="$PWD/vj-v1.0.0-rc.2-linux-x86_64/bin/vj"
           bash scripts/check-examples.sh
+          bash scripts/check-cli.sh
           node scripts/check-api.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
