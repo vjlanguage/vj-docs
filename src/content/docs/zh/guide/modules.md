@@ -18,3 +18,27 @@ func main() -> int {
 ```
 
 示例中 `string` 是本地别名，`std.string` 是模块路径。可在 [API 索引](../../api/)查看参考页面。
+
+要将程序拆分到多个文件中，可在一个文件中导出声明，再通过相对路径导入。将以下文件放在同一目录：
+
+`greetings.vj`
+
+```vj
+export func greeting(name: string) -> string {
+    return `Hello, ${name}!`
+}
+```
+
+`main.vj`
+
+```vj
+import io from "std.io"
+import { greeting } from "./greetings"
+
+func main() -> int {
+    io.print(greeting("VJ"))
+    return 0
+}
+```
+
+在该目录运行 `vj run main.vj`，程序输出 `Hello, VJ!`。

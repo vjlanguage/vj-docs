@@ -39,6 +39,11 @@ for example in hello functions branches loops values arrays structs enums generi
   printf 'PASS %s\n' "$example"
 done
 
+cp -R "$root/examples/modules" "$work/modules"
+output="$(cd "$work/modules" && "$vj" run main.vj)"
+[[ "$output" == 'Hello, VJ!' ]] || { echo 'Unexpected module output' >&2; exit 1; }
+printf 'PASS modules\n'
+
 cp "$root/examples/http-server.vj" "$work/http-server.vj"
 (cd "$work" && exec "$vj" run http-server.vj) >"$work/http-server.log" 2>&1 &
 server_pid=$!

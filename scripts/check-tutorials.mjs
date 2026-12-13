@@ -2,9 +2,14 @@ import { readdir, readFile } from 'node:fs/promises';
 import { join } from 'node:path';
 
 const examples = new Set();
-for (const name of await readdir('examples')) {
-  if (name.endsWith('.vj')) examples.add((await readFile(join('examples', name), 'utf8')).trim());
+async function collectExamples(dir) {
+  for (const entry of await readdir(dir, { withFileTypes: true })) {
+    const path = join(dir, entry.name);
+    if (entry.isDirectory()) await collectExamples(path);
+    else if (entry.name.endsWith('.vj')) examples.add((await readFile(path, 'utf8')).trim());
+  }
 }
+await collectExamples('examples');
 let count = 0;
 for (const locale of ['', 'zh']) {
   for (const section of ['start', 'guide']) {
