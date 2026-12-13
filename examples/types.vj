@@ -1,0 +1,15 @@
+import io from "std.io"
+import string from "std.string"
+
+type UserId = int
+
+func main() -> int {
+    let id: UserId = 42
+    let active: bool = true
+    let name: string = "VJ"
+    if active {
+        io.print(name)
+        io.print(string.fromInt(id))
+    }
+    return 0
+}
