@@ -11,3 +11,7 @@ On macOS ARM64, the v1.0.0-rc.2 release accepts bitwise operators (`&`, `|`, `^`
 Mixed `int` and `float` arithmetic such as `2 + 0.5` also fails during execution lowering on macOS ARM64 rc.2. Use operands of the same numeric type in this release.
 
 An integer division by zero is reported as a runtime failure. In a tested rc.2 macOS ARM64 program, a surrounding `catch` did not intercept that failure; check the divisor before dividing.
+
+## Program arguments in v1.0.0-rc.2
+
+The rc.2 binary standard library does not include `std.args`. Programs using that module require a later release that provides it. The `vj` command's own options remain available through `vj --help`.
