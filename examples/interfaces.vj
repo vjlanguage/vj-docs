@@ -1,0 +1,22 @@
+import io from "std.io"
+
+interface Speaker {
+    func speak() -> string;
+}
+
+struct Dog {
+    name: string
+}
+
+impl Speaker for Dog {
+    func speak(self: Dog) -> string {
+        return "Hello, " + self.name
+    }
+}
+
+func main() -> int {
+    let dog = Dog { name: "VJ" }
+    let speaker: Speaker = dog
+    io.print(speaker.speak())
+    return 0
+}

@@ -21,3 +21,29 @@ func main() -> int {
     return 0
 }
 ```
+
+## 方法
+
+使用 `impl` 块为类型定义方法。接收者参数使方法能够访问该值。示例输出 `7`。
+
+```vj
+import io from "std.io"
+import string from "std.string"
+
+struct Point {
+    x: int
+    y: int
+}
+
+impl Point {
+    func sum(self: Point) -> int {
+        return self.x + self.y
+    }
+}
+
+func main() -> int {
+    let point = Point { x: 3, y: 4 }
+    io.print(string.fromInt(point.sum()))
+    return 0
+}
+```
