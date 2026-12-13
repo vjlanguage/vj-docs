@@ -1,0 +1,26 @@
+---
+title: "Recoverable results"
+sidebar:
+  order: 4
+---
+
+Use `Result<T, E>` from `std.result` when success and failure are ordinary return values. Match both variants to handle each outcome explicitly. This example prints `division by zero`.
+
+```vj
+import io from "std.io"
+import { Result } from "std.result"
+
+func divide(a: int, b: int) -> Result<int, string> {
+    if b == 0 { return Result::Err("division by zero") }
+    return Result::Ok(a / b)
+}
+
+func main() -> int {
+    let answer = divide(12, 0)
+    match answer {
+        Result::Ok(value) => { io.print("ok") },
+        Result::Err(message) => { io.print(message) },
+    }
+    return 0
+}
+```

@@ -1,0 +1,16 @@
+import io from "std.io"
+
+func fail() -> void {
+    throw "failure"
+}
+
+func main() -> int {
+    try {
+        fail()
+    } catch (error) {
+        io.print("caught")
+    } finally {
+        io.print("cleanup")
+    }
+    return 0
+}
