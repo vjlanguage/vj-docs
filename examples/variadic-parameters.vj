@@ -1,0 +1,17 @@
+import io from "std.io"
+import string from "std.string"
+
+func sum(values: any...) -> int {
+    let items = values as [any]
+    let mut total = 0
+    for item in items {
+        total = total + (item as int)
+    }
+    return total
+}
+
+func main() -> int {
+    io.print(string.fromInt(sum()))
+    io.print(string.fromInt(sum(12, 30)))
+    return 0
+}

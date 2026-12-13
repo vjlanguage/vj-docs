@@ -38,3 +38,27 @@ func main() -> int {
     return 0
 }
 ```
+
+## 可变参数
+
+最后一个参数使用 `any...` 类型时，可以接收零个或多个实参。将它转换为 `[any]` 后可以遍历各个值；本例要求每个实参都是整数，依次输出 `0` 和 `42`。
+
+```vj
+import io from "std.io"
+import string from "std.string"
+
+func sum(values: any...) -> int {
+    let items = values as [any]
+    let mut total = 0
+    for item in items {
+        total = total + (item as int)
+    }
+    return total
+}
+
+func main() -> int {
+    io.print(string.fromInt(sum()))
+    io.print(string.fromInt(sum(12, 30)))
+    return 0
+}
+```

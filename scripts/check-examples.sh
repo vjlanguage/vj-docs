@@ -5,13 +5,14 @@ vj="${VJ_BIN:?Set VJ_BIN to the released vj executable}"
 case "$vj" in /*) ;; *) echo 'VJ_BIN must be an absolute path' >&2; exit 2;; esac
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
-for example in types operators hello functions default-parameters branches conditional loops values arrays structs methods interfaces enums generics nullable lambdas exceptions results strings json bytes files async url datetime environment crypto database http-listener; do
+for example in types operators hello functions default-parameters variadic-parameters branches conditional loops values arrays structs methods interfaces enums generics nullable lambdas exceptions results strings json bytes files async url datetime environment crypto database http-listener; do
   case "$example" in
     types) expected=$'VJ\n42' ;;
     operators) expected=$'11\n5\n24\n2\n2' ;;
     hello) expected='Hello, VJ!' ;;
     functions) expected='42' ;;
     default-parameters) expected=$'Hello, VJ!\nHello, Ada!' ;;
+    variadic-parameters) expected=$'0\n42' ;;
     values) expected=$'7\n4' ;;
     arrays) expected=$'4\n8' ;;
     structs) expected='7' ;;

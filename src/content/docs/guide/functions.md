@@ -38,3 +38,27 @@ func main() -> int {
     return 0
 }
 ```
+
+## Variadic parameters
+
+A final `any...` parameter accepts zero or more arguments. Cast it to `[any]` to iterate over the values; this example expects each argument to be an integer. It prints `0` and `42`.
+
+```vj
+import io from "std.io"
+import string from "std.string"
+
+func sum(values: any...) -> int {
+    let items = values as [any]
+    let mut total = 0
+    for item in items {
+        total = total + (item as int)
+    }
+    return total
+}
+
+func main() -> int {
+    io.print(string.fromInt(sum()))
+    io.print(string.fromInt(sum(12, 30)))
+    return 0
+}
+```
