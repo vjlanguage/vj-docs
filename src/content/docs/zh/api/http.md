@@ -70,7 +70,7 @@ func rateLimitConsume(scope: string, remoteAddress: string, windowMilliseconds: 
 
 ### `Server`
 
-A bound listener with an application-owned lifetime.
+A bound listener with an application-owned lifetime. The `Server` value provides `listening()`, `address()`, `close()`, `closeWithin(milliseconds)`, and `closed()` methods.
 
 ### `startLiveNodeTargets`
 
