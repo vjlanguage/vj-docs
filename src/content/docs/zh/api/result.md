@@ -20,8 +20,12 @@ enum Result<T, E> {
 }
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `Option`
 
-Canonical tagged values for expected absence and recoverable failure. The enum declaration is the representation: the first field is the stable discriminant and the optional tuple payload is the sole owned value for that variant.
+表示可能不存在的值。`Option::Some(value)` 包含一个值，`Option::None` 表示没有值。使用模式匹配分别处理这两种情况。
+
+### `Result`
+
+表示可能成功或失败的操作。`Result::Ok(value)` 包含成功结果，`Result::Err(error)` 包含错误。可在[可恢复的结果](../../guide/results/)中查看可运行示例。

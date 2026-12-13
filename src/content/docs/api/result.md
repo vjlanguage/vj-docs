@@ -24,4 +24,8 @@ enum Result<T, E> {
 
 ### `Option`
 
-Canonical tagged values for expected absence and recoverable failure. The enum declaration is the representation: the first field is the stable discriminant and the optional tuple payload is the sole owned value for that variant.
+Represents a value that may be absent. `Option::Some(value)` contains a value; `Option::None` represents absence. Match the variants to handle both cases.
+
+### `Result`
+
+Represents an operation that can succeed or fail. `Result::Ok(value)` contains the successful result; `Result::Err(error)` contains the error. See [Recoverable results](../../guide/results/) for a runnable example.
