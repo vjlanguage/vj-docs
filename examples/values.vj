@@ -1,0 +1,12 @@
+import io from "std.io"
+import string from "std.string"
+
+func main() -> int {
+    let count: int = 3
+    let mut total = 4
+    total = total + count
+    let values: [int] = [2, 4, 6]
+    io.print(string.fromInt(total))
+    io.print(string.fromInt(values[1]))
+    return 0
+}

@@ -1,0 +1,13 @@
+import io from "std.io"
+import string from "std.string"
+
+struct Point {
+    x: int
+    y: int
+}
+
+func main() -> int {
+    let point = Point { x: 3, y: 4 }
+    io.print(string.fromInt(point.x + point.y))
+    return 0
+}

@@ -1,0 +1,23 @@
+---
+title: "结构体"
+sidebar:
+  order: 2
+---
+
+结构体将带名称的字段组合为一个类型。使用类型名创建值，并用点号访问字段。示例输出 `7`。
+
+```vj
+import io from "std.io"
+import string from "std.string"
+
+struct Point {
+    x: int
+    y: int
+}
+
+func main() -> int {
+    let point = Point { x: 3, y: 4 }
+    io.print(string.fromInt(point.x + point.y))
+    return 0
+}
+```
