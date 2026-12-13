@@ -83,7 +83,7 @@ struct Response {
     body: string,
     bodyBytes: Bytes? = null,
     filePath: string = "",
-    // Transfer ownership of a temporary file to the HTTP transport.
+    // 将临时文件的所有权转交给 HTTP 传输层。
     removeFileAfterOpen: bool = false,
 }
 
@@ -103,60 +103,60 @@ struct TransferResult {
 }
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `ServerConfig`
 
-A host name or IPv4/IPv6 literal and TCP port for an HTTP listener.
+HTTP 监听器使用的主机名或 IPv4/IPv6 字面地址及 TCP 端口。
 
 ### `ServerHandle`
 
-Opaque process-local capability for one HTTP listener.
+指向单个 HTTP 监听器的进程内不透明能力句柄。
 
 ### `ServerAddress`
 
-The actual local IP address of an open HTTP listener.
+已打开 HTTP 监听器的实际本地 IP 地址。
 
 ### `ShutdownResult`
 
-The completed shutdown policy shared by all listener observers.
+所有监听器观察者共享的已完成关闭策略。
 
 ### `RateLimitDecision`
 
-Atomic result of consuming one request from a fixed-window limit.
+从固定窗口限额中原子消耗一次请求后的结果。
 
 ### `Header`
 
-One HTTP header field.
+一个 HTTP 头字段。
 
 ### `RequestBodyStream`
 
-Process-local capability for reading the request entity as it arrives.
+用于在请求实体到达时读取数据的进程内能力句柄。
 
 ### `Request`
 
-HTTP request metadata and its buffered body values when body middleware has read the entity.
+HTTP 请求元数据，以及请求体中间件读取实体后缓冲的请求体值。
 
 ### `MultipartPart`
 
-One parsed multipart field. File data remains binary.
+一个解析后的 multipart 字段；文件数据保持为二进制。
 
 ### `Response`
 
-An HTTP response with a text body, a byte body, or a local file representation.
+带文本响应体、字节响应体或本地文件表示的 HTTP 响应。
 
 ### `Handler`
 
-A request handler that may suspend before returning a response.
+可以在返回响应前挂起的请求处理函数。
 
 ### `ResponseHandle`
 
-Process-local capability for an admitted HTTP response exchange.
+用于已接纳 HTTP 响应交互的进程内能力句柄。
 
 ### `LiveHandler`
 
-A live handler commits and ends the response through its handle.
+实时处理函数通过句柄提交并结束响应。
 
 ### `TransferResult`
 
-File transfer outcome. Status is 0 for completion, 1 for failure, 2 for abort.
+文件传输结果：状态 `0` 表示完成，`1` 表示失败，`2` 表示中止。

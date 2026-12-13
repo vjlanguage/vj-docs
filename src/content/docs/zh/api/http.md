@@ -66,63 +66,63 @@ func serve(config: ServerConfig, handler: Handler) -> Task<void>
 func rateLimitConsume(scope: string, remoteAddress: string, windowMilliseconds: int, maximum: int) -> RateLimitDecision
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `Server`
 
-A bound listener with an application-owned lifetime. The `Server` value provides `listening()`, `address()`, `close()`, `closeWithin(milliseconds)`, and `closed()` methods.
+已绑定的监听器，其生命周期由应用管理。`Server` 提供 `listening()`、`address()`、`close()`、`closeWithin(milliseconds)` 和 `closed()` 方法。
 
 ### `startLiveNodeTargets`
 
-Submit the bind before the caller returns, even if it never awaits readiness.
+在调用方返回前提交绑定，即使调用方从未等待就绪。
 
 ### `liveWriteHead`
 
-Commit status and headers before writing the body.
+在写入响应体之前提交状态码和响应头。
 
 ### `readSocketBytes`
 
-Read bytes from the socket identified by the server handle and socket ID.
+从服务器句柄和套接字 ID 指定的连接读取字节。
 
 ### `liveWaitDrain`
 
-Complete after a backpressured live response becomes writable again.
+在受到背压的实时响应重新变为可写后完成。
 
 ### `liveSend`
 
-Commit status, headers, and a complete body in one operation.
+一次性提交状态码、响应头和完整响应体。
 
 ### `liveWriteInformation`
 
-Send an informational response and complete after its bytes are written.
+发送信息性响应，并在其字节写入后完成。
 
 ### `liveNext`
 
-Continue an unmatched Node router request through its supplied middleware callback.
+通过提供的中间件回调继续处理未匹配的 Node 路由请求。
 
 ### `liveNextWithError`
 
-Forward a live middleware error through the supplied Node next callback.
+通过提供的 Node `next` 回调转发实时中间件错误。
 
 ### `readRequestBodyChunk`
 
-Read the next request entity chunk. An empty Bytes value marks the end of the stream.
+读取下一个请求实体块；空的 `Bytes` 值表示流结束。
 
 ### `readRequestBody`
 
-Consume the remaining request entity and resolve after its end.
+读取剩余请求实体，并在结束后完成。
 
 ### `readRequestTrailers`
 
-Read current request trailer fields, preserving original names and duplicates.
+读取当前请求的尾部字段，保留原始名称和重复项。
 
 ### `serve`
 
-Bind a TCP address and dispatch each request to the supplied VJ handler.
+绑定 TCP 地址，并将每个请求分派给指定的 VJ 处理函数。
 
 ### `rateLimitConsume`
 
-Atomically consume one request from a process-local fixed window.
+从进程内的固定时间窗口中原子地消耗一次请求额度。
 
 
 ## 重导出的类型
