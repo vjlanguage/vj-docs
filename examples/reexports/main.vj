@@ -1,0 +1,7 @@
+import io from "std.io"
+import { greeting } from "./index"
+
+func main() -> int {
+    io.print(greeting("VJ"))
+    return 0
+}

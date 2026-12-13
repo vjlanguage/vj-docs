@@ -42,3 +42,35 @@ func main() -> int {
 ```
 
 在该目录运行 `vj run main.vj`，程序输出 `Hello, VJ!`。
+
+## 重新导出
+
+一个模块可以转发另一个模块导出的名称。将以下三个文件放在同一目录：
+
+`greetings.vj`
+
+```vj
+export func greeting(name: string) -> string {
+    return `Hello, ${name}!`
+}
+```
+
+`index.vj`
+
+```vj
+export { greeting } from "./greetings"
+```
+
+`main.vj`
+
+```vj
+import io from "std.io"
+import { greeting } from "./index"
+
+func main() -> int {
+    io.print(greeting("VJ"))
+    return 0
+}
+```
+
+在该目录运行 `vj run main.vj`，程序输出 `Hello, VJ!`。

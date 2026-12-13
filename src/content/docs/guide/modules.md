@@ -42,3 +42,35 @@ func main() -> int {
 ```
 
 Run `vj run main.vj` from that directory. The program prints `Hello, VJ!`.
+
+## Re-export a name
+
+A module can forward a name exported by another module. Put these three files in the same directory:
+
+`greetings.vj`
+
+```vj
+export func greeting(name: string) -> string {
+    return `Hello, ${name}!`
+}
+```
+
+`index.vj`
+
+```vj
+export { greeting } from "./greetings"
+```
+
+`main.vj`
+
+```vj
+import io from "std.io"
+import { greeting } from "./index"
+
+func main() -> int {
+    io.print(greeting("VJ"))
+    return 0
+}
+```
+
+Run `vj run main.vj` in that directory. The program prints `Hello, VJ!`.
