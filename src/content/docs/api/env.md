@@ -40,7 +40,7 @@ Return whether a variable is present, including an explicitly empty value.
 
 ### `require`
 
-Read a required variable while preserving an explicitly empty value.
+Read a required variable while preserving an explicitly empty value. Returns `Result::Err` when the variable is absent.
 
 ### `set`
 

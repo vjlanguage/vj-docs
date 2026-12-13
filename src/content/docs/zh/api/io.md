@@ -16,16 +16,16 @@ func write(text: string) -> void
 func print(text: string) -> void
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `writeError`
 
-Write a diagnostic to standard error without adding a newline.
+向标准错误输出诊断信息，不追加换行符。
 
 ### `write`
 
-Write text to the process standard output without adding a newline.
+向进程的标准输出写入文本，不追加换行符。
 
 ### `print`
 
-Write text to the process standard output followed by a newline.
+向进程的标准输出写入文本，并追加换行符。

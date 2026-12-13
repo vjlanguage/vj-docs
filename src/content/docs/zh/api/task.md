@@ -14,12 +14,12 @@ func close<T>(value: Task<T>) -> bool
 func isReady<T>(value: Task<T>) -> bool
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `close`
 
-Release a terminal task handle. Active tasks remain owned by their scope.
+释放已结束任务的句柄；仍在运行的任务由其所属作用域管理。
 
 ### `isReady`
 
-Report whether a task has completed without waiting for it.
+判断任务是否已完成，不等待任务结束。

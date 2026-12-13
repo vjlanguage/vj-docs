@@ -18,20 +18,20 @@ func monotonicTimeMilliseconds() -> int
 async func sleep(milliseconds: int) -> void
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `now`
 
-Return Unix time in whole seconds.
+返回以整秒计的 Unix 时间。
 
 ### `unixTimeMilliseconds`
 
-Return Unix time in milliseconds for timestamps and external protocols.
+返回以毫秒计的 Unix 时间，可用于时间戳和外部协议。
 
 ### `monotonicTimeMilliseconds`
 
-Return elapsed process time in milliseconds from an unspecified origin.
+返回从未指定起点开始计量的单调时间，单位为毫秒。
 
 ### `sleep`
 
-Suspend the current async task for at least the requested duration.
+将当前异步任务暂停至少指定的毫秒数。
