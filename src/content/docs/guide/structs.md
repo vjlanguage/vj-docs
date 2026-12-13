@@ -47,3 +47,26 @@ func main() -> int {
     return 0
 }
 ```
+
+## Match struct fields
+
+> This example uses a development build. The first arm compares a field with a literal, and the second binds a field to `y`. Assertions pass without output.
+
+```vj
+struct Point { x: int, y: int }
+
+func main() -> int {
+    let point = Point { x: 3, y: 9 }
+    let value = match point {
+        Point { x: 4, y } => -1,
+        Point { x: 3, y } => y,
+        _ => 0,
+    }
+    let sum = match point {
+        Point { x: left, y: right } => left + right,
+        _ => 0,
+    }
+    assert(value == 9 && sum == 12, "record field patterns")
+    return 0
+}
+```

@@ -47,3 +47,26 @@ func main() -> int {
     return 0
 }
 ```
+
+## 匹配结构体字段
+
+> 本例使用开发版。第一个分支将字段与字面量比较，第二个分支把字段绑定到 `y`。断言通过时程序没有输出。
+
+```vj
+struct Point { x: int, y: int }
+
+func main() -> int {
+    let point = Point { x: 3, y: 9 }
+    let value = match point {
+        Point { x: 4, y } => -1,
+        Point { x: 3, y } => y,
+        _ => 0,
+    }
+    let sum = match point {
+        Point { x: left, y: right } => left + right,
+        _ => 0,
+    }
+    assert(value == 9 && sum == 12, "record field patterns")
+    return 0
+}
+```
