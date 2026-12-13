@@ -1,0 +1,20 @@
+import args from "std.args"
+import io from "std.io"
+
+func main() -> int {
+    let parser = args.parserCreate("greet <name>")
+    let _ = args.addPositional(parser, "name", true, "Name to greet")
+    let result = args.parseArgs(parser)
+    if (result.helpRequested as bool) {
+        io.print(result.helpText as string)
+        return 0
+    }
+    if !(result.ok as bool) {
+        io.print(result.error as string)
+        return 1
+    }
+    let values = result.values as object
+    let name = values.name as string
+    io.print(`Hello, ${name}!`)
+    return 0
+}
