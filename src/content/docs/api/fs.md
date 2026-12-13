@@ -57,3 +57,78 @@ func tryLockAsync(path: string) -> Task<bool>
 
 func unlockAsync(path: string) -> Task<bool>
 ```
+
+## Usage notes
+
+### `entryDirectory`
+
+Return the directory containing the source file passed to `vj run`.
+
+### `currentDirectory`
+
+Return the process working directory captured when the process host starts.
+
+### `absolutePath`
+
+Make a path absolute relative to the process working directory without resolving symlinks.
+
+### `canonicalize`
+
+Resolve a path through the filesystem, following symlinks and requiring it to exist.
+
+### `exists`
+
+Check whether a filesystem entry exists, propagating errors other than not-found.
+
+### `metadata`
+
+Query file kind, byte length, and optional modification timestamps together.
+
+### `isFile`
+
+Check whether a path resolves to a regular file. Missing paths return false.
+
+### `isDirectory`
+
+Check whether a path resolves to a directory. Missing paths return false.
+
+### `createDirectory`
+
+Create one directory. Existing directories count as success; parents are not created.
+
+### `writeBytes`
+
+Write the complete byte sequence, creating or replacing the file.
+
+### `writeBytesNew`
+
+Create a new file exclusively and write its complete byte sequence.
+
+### `removeFile`
+
+Remove a regular-file or symbolic-link entry. Missing paths count as success; directories and other non-file entries return false.
+
+### `readText`
+
+Read a regular UTF-8 text file, propagating filesystem failures.
+
+### `writePrivateBytesAsync`
+
+Atomically replace a file with owner-only read and write permissions.
+
+### `commitFileAsync`
+
+Mark a scope-owned newly-created file as durable after its host-side commit.
+
+### `tryLockAsync`
+
+Try to acquire an exclusive advisory lock without waiting. The execution scope owns the lock.
+
+### `unlockAsync`
+
+Release the current scope's lock. Keep the lock file in place so processes share one inode.
+
+
+## Re-exported types
+
+- `FileMetadata` — [std.fsTypes](../fstypes/)

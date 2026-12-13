@@ -1,0 +1,7 @@
+import io from "std.io"
+import datetime from "std.datetime"
+
+func main() -> int {
+    io.print(datetime.formatUtc(0, "%Y-%m-%d"))
+    return 0
+}

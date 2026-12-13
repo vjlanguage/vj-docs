@@ -13,3 +13,9 @@ type UncaughtExceptionHandler = func(any, string) -> void
 
 func onUncaughtException(handler: UncaughtExceptionHandler) -> bool
 ```
+
+## Usage notes
+
+### `onUncaughtException`
+
+Add a listener for failures from detached event-loop callbacks. Listeners run in registration order and receive the original thrown value and the Node event origin.

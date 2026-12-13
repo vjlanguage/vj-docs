@@ -21,3 +21,28 @@ func source(expression: RegExp) -> string
 
 func flags(expression: RegExp) -> string
 ```
+
+## 接口说明（英文）
+
+### `compile`
+
+Compile an ECMAScript pattern and flags. Invalid syntax throws a string.
+
+### `exec`
+
+Match against the input. Global and sticky expressions update lastIndex. Positions are UTF-16 code unit offsets. When a match or capture splits a surrogate pair, codeUnits preserves the exact text and the display string uses U+FFFD for each isolated surrogate.
+
+### `lastIndex`
+
+Get the lastIndex shared by all references to this expression.
+
+### `source`
+
+Return the escaped source used by the ECMAScript source property.
+
+
+## 重导出的类型
+
+- `RegExp` — [std.regexpTypes](../regexptypes/)
+- `RegExpCapture` — [std.regexpTypes](../regexptypes/)
+- `RegExpMatch` — [std.regexpTypes](../regexptypes/)

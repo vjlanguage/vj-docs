@@ -41,3 +41,69 @@ func objectGetObject(value: JsonValue, key: string) -> JsonValue
 
 func nodeType(value: JsonValue) -> string
 ```
+
+## Usage notes
+
+### `parse`
+
+Parse JSON into dynamic VJ values. Invalid input is a runtime error.
+
+### `stringify`
+
+Serialize JSON-compatible VJ values, preserving object insertion order.
+
+### `isValid`
+
+Return whether the complete input is one valid JSON document.
+
+### `parseValue`
+
+Parse JSON into the recursive, statically checked JSON value type. Invalid input is a runtime error.
+
+### `stringifyValue`
+
+Serialize a recursively typed JSON value.
+
+### `object`
+
+Construct an empty typed JSON object.
+
+### `objectGet`
+
+Read the last matching typed JSON object field. Ordered fields are retained by parsing, key enumeration and serialization, including duplicate names.
+
+### `objectHas`
+
+Test a typed JSON object field.
+
+### `objectKeys`
+
+Return typed JSON object keys.
+
+### `objectSet`
+
+Set a typed JSON object field and return the updated object.
+
+### `objectRemove`
+
+Remove a typed JSON object field and return the updated object.
+
+### `objectGetString`
+
+Read a string field from a JSON object, returning an empty string when the field is absent or has another JSON type.
+
+### `objectGetInteger`
+
+Read an integer field from a JSON object, returning zero when absent or when the field has another JSON type.
+
+### `objectGetBool`
+
+Read a boolean field from a JSON object, returning false when absent or when the field has another JSON type.
+
+### `objectGetObject`
+
+Read a nested object field. Non-object values map to an empty object.
+
+### `nodeType`
+
+Return the stable JSON node kind used by diagnostics and framework code.

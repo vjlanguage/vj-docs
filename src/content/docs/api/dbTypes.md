@@ -25,3 +25,17 @@ enum SqlValue {
     String(string),
 }
 ```
+
+## Usage notes
+
+### `Database`
+
+Opaque process-local capability for an open SQLite pool.
+
+### `Transaction`
+
+A transaction capability pinned to one connection from its database pool.
+
+### `SqlValue`
+
+A SQLite value detached from its connection and row lifetime.

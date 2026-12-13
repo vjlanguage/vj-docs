@@ -11,3 +11,9 @@ The declarations below describe the v1.0.0-rc.2 standard library. Names were che
 ```vj
 func decode(bytes: Bytes, charset: string) -> string?
 ```
+
+## Usage notes
+
+### `decode`
+
+Decode text, replacing malformed Unicode and stripping one initial BOM. Supports UTF-8, UTF-16, UTF-16LE, UTF-16BE, Latin-1, and Windows-1252. Returns null for an unknown charset.

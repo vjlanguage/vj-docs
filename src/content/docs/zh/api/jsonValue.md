@@ -28,3 +28,17 @@ struct JsonObject {
     token: int
 }
 ```
+
+## 接口说明（英文）
+
+### `JsonValue`
+
+Recursive JSON values exposed by the standard library.
+
+### `JsonField`
+
+One insertion-ordered JSON object property.
+
+### `JsonObject`
+
+Opaque component-owned object used by the dynamic JSON API.

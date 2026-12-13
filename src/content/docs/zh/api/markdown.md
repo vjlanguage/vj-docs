@@ -11,3 +11,9 @@ title: "std.markdown"
 ```vj
 func renderHtml(source: string) -> string
 ```
+
+## 接口说明（英文）
+
+### `renderHtml`
+
+Render the VJ Markdown profile to HTML with raw HTML and unsafe schemes removed.

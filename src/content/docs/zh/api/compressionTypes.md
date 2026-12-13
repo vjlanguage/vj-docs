@@ -14,3 +14,9 @@ struct Inflation {
     bytes: Bytes,
 }
 ```
+
+## 接口说明（英文）
+
+### `Inflation`
+
+The inflated bytes and status. Failed operations return empty bytes.

@@ -11,3 +11,14 @@ title: "std.compression"
 ```vj
 func inflate(bytes: Bytes, encoding: string, limitBytes: int) -> Inflation
 ```
+
+## 接口说明（英文）
+
+### `inflate`
+
+Inflate gzip, zlib-wrapped deflate, Brotli, Zstandard, or identity data up to the byte limit. Status is 0 on success, 400 for invalid input, 413 over the limit, or 415 for an unknown encoding.
+
+
+## 重导出的类型
+
+- `Inflation` — [std.compressionTypes](../compressiontypes/)

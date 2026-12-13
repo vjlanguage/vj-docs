@@ -17,3 +17,13 @@ struct VerificationKey {
     token: int
 }
 ```
+
+## Usage notes
+
+### `SigningKey`
+
+Process-local capability for signing Ed25519 messages.
+
+### `VerificationKey`
+
+Process-local capability for verifying Ed25519 signatures.

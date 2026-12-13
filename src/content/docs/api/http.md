@@ -59,3 +59,79 @@ func serve(config: ServerConfig, handler: Handler) -> Task<void>
 
 func rateLimitConsume(scope: string, remoteAddress: string, windowMilliseconds: int, maximum: int) -> RateLimitDecision
 ```
+
+## Usage notes
+
+### `Server`
+
+A bound listener with an application-owned lifetime.
+
+### `startLiveNodeTargets`
+
+Submit the bind before the caller returns, even if it never awaits readiness.
+
+### `liveWriteHead`
+
+Commit status and headers before writing the body.
+
+### `readSocketBytes`
+
+Write body bytes and return the writable state after admission.
+
+### `liveWaitDrain`
+
+Complete after a backpressured live response becomes writable again.
+
+### `liveSend`
+
+Commit status, headers, and a complete body in one operation.
+
+### `liveWriteInformation`
+
+Send an informational response and complete after its bytes are written.
+
+### `liveNext`
+
+Continue an unmatched Node router request through its supplied middleware callback.
+
+### `liveNextWithError`
+
+Forward a live middleware error through the supplied Node next callback.
+
+### `readRequestBodyChunk`
+
+Read the next request entity chunk. An empty Bytes value marks the end of the stream.
+
+### `readRequestBody`
+
+Consume the remaining request entity and resolve after its end.
+
+### `readRequestTrailers`
+
+Read current request trailer fields, preserving original names and duplicates.
+
+### `serve`
+
+Bind a TCP address and dispatch each request to the supplied VJ handler.
+
+### `rateLimitConsume`
+
+Atomically consume one request from a process-local fixed window.
+
+
+## Re-exported types
+
+- `ServerConfig` — [std.httpTypes](../httptypes/)
+- `ServerHandle` — [std.httpTypes](../httptypes/)
+- `ServerAddress` — [std.httpTypes](../httptypes/)
+- `ShutdownResult` — [std.httpTypes](../httptypes/)
+- `RateLimitDecision` — [std.httpTypes](../httptypes/)
+- `Header` — [std.httpTypes](../httptypes/)
+- `Request` — [std.httpTypes](../httptypes/)
+- `RequestBodyStream` — [std.httpTypes](../httptypes/)
+- `MultipartPart` — [std.httpTypes](../httptypes/)
+- `Response` — [std.httpTypes](../httptypes/)
+- `Handler` — [std.httpTypes](../httptypes/)
+- `LiveHandler` — [std.httpTypes](../httptypes/)
+- `ResponseHandle` — [std.httpTypes](../httptypes/)
+- `TransferResult` — [std.httpTypes](../httptypes/)

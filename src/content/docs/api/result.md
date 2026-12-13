@@ -19,3 +19,9 @@ enum Result<T, E> {
     Err(E)
 }
 ```
+
+## Usage notes
+
+### `Option`
+
+Canonical tagged values for expected absence and recoverable failure. The enum declaration is the representation: the first field is the stable discriminant and the optional tuple payload is the sole owned value for that variant.

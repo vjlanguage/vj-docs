@@ -17,3 +17,9 @@ struct FileMetadata {
     modifiedUnixMilliseconds: int?,
 }
 ```
+
+## Usage notes
+
+### `FileMetadata`
+
+Canonical filesystem metadata, independent of host operations.

@@ -13,3 +13,13 @@ func formatUtc(unixSeconds: int, format: string) -> string
 
 func parseUtc(value: string, format: string) -> int?
 ```
+
+## 接口说明（英文）
+
+### `formatUtc`
+
+Format Unix seconds as UTC using the runtime's strftime-compatible format.
+
+### `parseUtc`
+
+Parse a UTC date-time, returning null when input or format is invalid.

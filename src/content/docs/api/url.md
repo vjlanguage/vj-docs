@@ -24,3 +24,29 @@ func positiveQueryInteger(value: string, fallback: int) -> int
 
 func decodePathSegment(segment: string) -> string?
 ```
+
+## Usage notes
+
+### `QueryParameter`
+
+One decoded query item. Array order and duplicate names are preserved.
+
+### `parseQuery`
+
+Parse a raw form-urlencoded query string, with or without its leading '?'. '+' decodes to a space and percent-encoded bytes decode as UTF-8.
+
+### `getAll`
+
+Return every value for a query name in source order.
+
+### `first`
+
+Return the first value or an empty string when the name is absent. Use getAll to distinguish an absent name from a present empty value.
+
+### `positiveQueryInteger`
+
+Parse one positive decimal query value, or return the supplied fallback. Values follow JavaScript's safe-integer boundary used by the Node contract.
+
+### `decodePathSegment`
+
+Decode one percent-encoded path segment without translating '+'. Malformed escapes or invalid UTF-8 return null.

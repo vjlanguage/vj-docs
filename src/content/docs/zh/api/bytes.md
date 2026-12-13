@@ -23,3 +23,25 @@ func contains(value: Bytes, needle: Bytes) -> bool
 
 func containsAsciiIgnoreCase(value: Bytes, needle: string) -> bool
 ```
+
+## 接口说明（英文）
+
+### `fromString`
+
+Encode a string as its UTF-8 byte sequence.
+
+### `len`
+
+Return the number of bytes in the sequence.
+
+### `at`
+
+Read one byte as an integer in 0..255, or null when the index is outside the sequence.
+
+### `slice`
+
+Copy a half-open byte range. Invalid ranges fail at the host boundary.
+
+### `containsAsciiIgnoreCase`
+
+Search bytes for an ASCII text needle without requiring the payload to be UTF-8.

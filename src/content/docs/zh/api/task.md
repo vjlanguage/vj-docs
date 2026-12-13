@@ -13,3 +13,13 @@ func close<T>(value: Task<T>) -> bool
 
 func isReady<T>(value: Task<T>) -> bool
 ```
+
+## 接口说明（英文）
+
+### `close`
+
+Release a terminal task handle. Active tasks remain owned by their scope.
+
+### `isReady`
+
+Report whether a task has completed without waiting for it.

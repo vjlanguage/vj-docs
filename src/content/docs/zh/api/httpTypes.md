@@ -102,3 +102,61 @@ struct TransferResult {
     headersSent: bool,
 }
 ```
+
+## 接口说明（英文）
+
+### `ServerConfig`
+
+A host name or IPv4/IPv6 literal and TCP port for an HTTP listener.
+
+### `ServerHandle`
+
+Opaque process-local capability for one HTTP listener.
+
+### `ServerAddress`
+
+The actual local IP address of an open HTTP listener.
+
+### `ShutdownResult`
+
+The completed shutdown policy shared by all listener observers.
+
+### `RateLimitDecision`
+
+Atomic result of consuming one request from a fixed-window limit.
+
+### `Header`
+
+One HTTP header field.
+
+### `RequestBodyStream`
+
+Process-local capability for reading the request entity as it arrives.
+
+### `Request`
+
+HTTP request metadata and its buffered body values when body middleware has read the entity.
+
+### `MultipartPart`
+
+One parsed multipart field. File data remains binary.
+
+### `Response`
+
+An HTTP response with a text body, a byte body, or a local file representation.
+
+### `Handler`
+
+A request handler that may suspend before returning a response.
+
+### `ResponseHandle`
+
+Process-local capability for an admitted HTTP response exchange.
+
+### `LiveHandler`
+
+A live handler commits and ends the response through its handle.
+
+### `TransferResult`
+
+File transfer outcome. Status is 0 for completion, 1 for failure, 2 for abort.

@@ -1,0 +1,7 @@
+import io from "std.io"
+import crypto from "std.crypto"
+
+func main() -> int {
+    io.print(crypto.sha256Hex("hello"))
+    return 0
+}

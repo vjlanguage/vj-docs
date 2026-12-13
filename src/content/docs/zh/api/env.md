@@ -23,3 +23,33 @@ func remove(name: string) -> bool
 
 func generation() -> int
 ```
+
+## 接口说明（英文）
+
+### `get`
+
+Read an environment variable, returning an empty string when it is absent.
+
+### `lookup`
+
+Read an environment variable while preserving missing-versus-empty state.
+
+### `has`
+
+Return whether a variable is present, including an explicitly empty value.
+
+### `require`
+
+Read a required variable while preserving an explicitly empty value.
+
+### `set`
+
+Set a value in this VJ process's environment snapshot.
+
+### `remove`
+
+Remove a value and report whether it was present.
+
+### `generation`
+
+Return the process-environment mutation generation for cache invalidation.

@@ -15,3 +15,17 @@ func unixTimeMilliseconds() -> int
 
 func monotonicTimeMilliseconds() -> int
 ```
+
+## 接口说明（英文）
+
+### `now`
+
+Return Unix time in whole seconds.
+
+### `unixTimeMilliseconds`
+
+Return Unix time in milliseconds for timestamps and external protocols.
+
+### `monotonicTimeMilliseconds`
+
+Return elapsed process time in milliseconds from an unspecified origin.

@@ -13,3 +13,9 @@ struct Value {
     token: int,
 }
 ```
+
+## Usage notes
+
+### `Value`
+
+Opaque reference to the original JavaScript value owned by a Node host. Only the Node embedding provider may construct a usable value.

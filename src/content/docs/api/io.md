@@ -15,3 +15,17 @@ func write(text: string) -> void
 
 func print(text: string) -> void
 ```
+
+## Usage notes
+
+### `writeError`
+
+Write a diagnostic to standard error without adding a newline.
+
+### `write`
+
+Write text to the process standard output without adding a newline.
+
+### `print`
+
+Write text to the process standard output followed by a newline.

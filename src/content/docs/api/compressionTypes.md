@@ -14,3 +14,9 @@ struct Inflation {
     bytes: Bytes,
 }
 ```
+
+## Usage notes
+
+### `Inflation`
+
+The inflated bytes and status. Failed operations return empty bytes.

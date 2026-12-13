@@ -51,3 +51,45 @@ func split(value: string, delimiter: string) -> [string]
 
 func fromInt(value: int) -> string
 ```
+
+## 接口说明（英文）
+
+### `byteLen`
+
+Return the UTF-8 storage length in bytes.
+
+### `scalarLen`
+
+Return the number of Unicode scalar values in the string.
+
+### `callableName`
+
+Return a stable display name for a callable value.
+
+### `len`
+
+Return the number of Unicode scalar values. Kept as the concise string length operation.
+
+### `sliceScalars`
+
+Slice by Unicode scalar positions using a half-open [start, end) range.
+
+### `substring`
+
+Slice by Unicode scalar positions using the established library spelling.
+
+### `concatParts`
+
+Concatenate string parts in one allocation.
+
+### `allAsciiIn`
+
+Return true when every byte in value is ASCII and occurs in allowed. This is intended for protocol tokens and identifiers, not Unicode text.
+
+### `indexOf`
+
+Return a Unicode scalar position or -1 when the needle is absent.
+
+### `fromInt`
+
+Format a signed integer in base ten without locale-dependent separators.

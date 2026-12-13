@@ -11,3 +11,9 @@ The declarations below describe the v1.0.0-rc.2 standard library. Names were che
 ```vj
 func renderHtml(source: string) -> string
 ```
+
+## Usage notes
+
+### `renderHtml`
+
+Render the VJ Markdown profile to HTML with raw HTML and unsafe schemes removed.

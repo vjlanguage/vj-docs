@@ -55,3 +55,9 @@ func finalizersInvoked() -> int
 
 func exportReport() -> string
 ```
+
+## Usage notes
+
+### `exportReport`
+
+Single-line JSON snapshot for benchmarks and bug reports (schema v1).

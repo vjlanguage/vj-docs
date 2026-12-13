@@ -13,3 +13,9 @@ struct RouteIndex {
     routeCount: int,
 }
 ```
+
+## 接口说明（英文）
+
+### `RouteIndex`
+
+Process-local immutable route index. Source fields do not grant authority.

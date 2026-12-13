@@ -1,0 +1,8 @@
+import io from "std.io"
+import env from "std.env"
+
+func main() -> int {
+    env.set("VJ_EXAMPLE", "hello")
+    io.print(env.get("VJ_EXAMPLE"))
+    return 0
+}

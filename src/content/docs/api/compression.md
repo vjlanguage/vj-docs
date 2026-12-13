@@ -11,3 +11,14 @@ The declarations below describe the v1.0.0-rc.2 standard library. Names were che
 ```vj
 func inflate(bytes: Bytes, encoding: string, limitBytes: int) -> Inflation
 ```
+
+## Usage notes
+
+### `inflate`
+
+Inflate gzip, zlib-wrapped deflate, Brotli, Zstandard, or identity data up to the byte limit. Status is 0 on success, 400 for invalid input, 413 over the limit, or 415 for an unknown encoding.
+
+
+## Re-exported types
+
+- `Inflation` — [std.compressionTypes](../compressiontypes/)

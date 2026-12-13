@@ -34,3 +34,17 @@ enum RegExpCompilation {
     Invalid(string),
 }
 ```
+
+## 接口说明（英文）
+
+### `RegExp`
+
+Process-local RegExp with an independent execution cursor.
+
+### `RegExpCapture`
+
+Capture group in declaration order. Unnamed groups have an empty name.
+
+### `RegExpMatch`
+
+Full matched text, its half-open UTF-16 span, and the capture groups.

@@ -17,3 +17,21 @@ func externalCallback(work: func() -> void) -> bool
 
 func nextTickAndWait(work: func() -> void) -> Task<void>
 ```
+
+## 接口说明（英文）
+
+### `nextTick`
+
+Schedule work on the nextTick queue, before Promise jobs.
+
+### `externalCompletion`
+
+Mark this Task wait to resume on the completion callback's current-stack lane, before queued nextTicks.
+
+### `externalCallback`
+
+Schedule work from an external completion callback on the current stack lane. Detached callback failures are delivered to std.process uncaught handlers.
+
+### `nextTickAndWait`
+
+Schedule work as a nextTick callback and complete the returned Task after it runs.

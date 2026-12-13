@@ -55,3 +55,9 @@ func finalizersInvoked() -> int
 
 func exportReport() -> string
 ```
+
+## 接口说明（英文）
+
+### `exportReport`
+
+Single-line JSON snapshot for benchmarks and bug reports (schema v1).
