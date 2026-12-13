@@ -15,6 +15,11 @@ try {
     const source = await readFile(join(dir, file), 'utf8');
     const block = source.match(/```vj\n([\s\S]*?)\n```/)?.[1];
     if (!block) throw new Error(`Missing declarations: ${file}`);
+    const translated = await readFile(join('src/content/docs/zh/api', file), 'utf8');
+    const translatedBlock = translated.match(/```vj\n([\s\S]*?)\n```/)?.[1];
+    const normalize = (value) => value.replace(/\/\/[^\n]*/g, '').replace(/\s+/g, '');
+    if (!translatedBlock || normalize(block) !== normalize(translatedBlock))
+      throw new Error(`API declarations differ between languages: ${file}`);
     const declarations = [...block.matchAll(/^(?:async\s+func|func|struct|enum|type)\s+([A-Za-z_]\w*)/gm)].map((m) => m[1]);
     const reexports = source.split('## Re-exported types')[1] || '';
     declarations.push(...[...reexports.matchAll(/^- `([A-Za-z_]\w*)`/gm)].map((m) => m[1]));
