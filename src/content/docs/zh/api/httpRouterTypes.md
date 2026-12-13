@@ -14,8 +14,8 @@ struct RouteIndex {
 }
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `RouteIndex`
 
-Process-local immutable route index. Source fields do not grant authority.
+进程内不可变路由索引；源字段本身不授予操作权限。

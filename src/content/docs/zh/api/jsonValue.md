@@ -29,16 +29,16 @@ struct JsonObject {
 }
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `JsonValue`
 
-Recursive JSON values exposed by the standard library.
+标准库提供的递归 JSON 值。
 
 ### `JsonField`
 
-One insertion-ordered JSON object property.
+一个按插入顺序保存的 JSON 对象属性。
 
 ### `JsonObject`
 
-Opaque component-owned object used by the dynamic JSON API.
+动态 JSON API 使用的组件持有的不透明对象。

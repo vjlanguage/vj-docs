@@ -18,8 +18,8 @@ struct FileMetadata {
 }
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `FileMetadata`
 
-Canonical filesystem metadata, independent of host operations.
+独立于主机操作的规范文件系统元数据。

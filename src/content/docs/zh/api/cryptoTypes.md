@@ -18,12 +18,12 @@ struct VerificationKey {
 }
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `SigningKey`
 
-Process-local capability for signing Ed25519 messages.
+用于签署 Ed25519 消息的进程内能力句柄。
 
 ### `VerificationKey`
 
-Process-local capability for verifying Ed25519 signatures.
+用于验证 Ed25519 签名的进程内能力句柄。

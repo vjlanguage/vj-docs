@@ -15,8 +15,8 @@ struct Inflation {
 }
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `Inflation`
 
-The inflated bytes and status. Failed operations return empty bytes.
+解压后的字节和状态；操作失败时返回空字节序列。

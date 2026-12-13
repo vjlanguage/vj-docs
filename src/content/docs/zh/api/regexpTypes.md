@@ -35,16 +35,16 @@ enum RegExpCompilation {
 }
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `RegExp`
 
-Process-local RegExp with an independent execution cursor.
+具有独立执行游标的进程内正则表达式。
 
 ### `RegExpCapture`
 
-Capture group in declaration order. Unnamed groups have an empty name.
+按声明顺序排列的捕获组；未命名组的名称为空。
 
 ### `RegExpMatch`
 
-Full matched text, its half-open UTF-16 span, and the capture groups.
+完整匹配文本、以 UTF-16 为单位的半开区间以及捕获组。

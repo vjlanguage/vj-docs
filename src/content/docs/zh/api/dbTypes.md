@@ -26,16 +26,16 @@ enum SqlValue {
 }
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `Database`
 
-Opaque process-local capability for an open SQLite pool.
+指向已打开 SQLite 连接池的进程内不透明能力句柄。
 
 ### `Transaction`
 
-A transaction capability pinned to one connection from its database pool.
+绑定到数据库连接池中一个连接的事务能力句柄。
 
 ### `SqlValue`
 
-A SQLite value detached from its connection and row lifetime.
+不依赖连接和结果行生命周期的独立 SQLite 值。
