@@ -1,0 +1,10 @@
+import io from "std.io"
+import fs from "std.fs"
+import bytes from "std.bytes"
+
+func main() -> int {
+    if fs.writeBytes("note.txt", bytes.fromString("Hello, file!")) {
+        io.print(fs.readText("note.txt"))
+    }
+    return 0
+}

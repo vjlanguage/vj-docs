@@ -1,0 +1,27 @@
+---
+title: "std.dbTypes"
+---
+
+Database types. Import this module with `import dbTypes from "std.dbTypes"`.
+
+The declarations below describe the v1.0.0-rc.2 standard library. Names were checked for import with the macOS ARM64 release; individual operations and other platforms may have different validation coverage.
+
+## Exported declarations
+
+```vj
+struct Database {
+    token: int,
+}
+
+struct Transaction {
+    token: int,
+}
+
+enum SqlValue {
+    Null,
+    Bool(bool),
+    Integer(int),
+    Float(float),
+    String(string),
+}
+```

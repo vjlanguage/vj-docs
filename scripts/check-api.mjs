@@ -1,0 +1,31 @@
+import { readdir, readFile, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { spawnSync } from 'node:child_process';
+import { tmpdir } from 'node:os';
+import { join, resolve } from 'node:path';
+
+const vj = process.env.VJ_BIN;
+if (!vj || !vj.startsWith('/')) throw new Error('Set VJ_BIN to an absolute executable path');
+const dir = resolve('src/content/docs/api');
+const work = await mkdtemp(join(tmpdir(), 'vj-docs-api-'));
+let count = 0;
+try {
+  for (const file of await readdir(dir)) {
+    if (!file.endsWith('.md') || file === 'index.md') continue;
+    const module = file.slice(0, -3);
+    const source = await readFile(join(dir, file), 'utf8');
+    const block = source.match(/```vj\n([\s\S]*?)\n```/)?.[1];
+    if (!block) throw new Error(`Missing declarations: ${file}`);
+    for (const match of block.matchAll(/^(?:func|struct|enum|type)\s+([A-Za-z_]\w*)/gm)) {
+      const name = match[1];
+      const input = join(work, 'check.vj');
+      await writeFile(input, `import { ${name} } from "std.${module}"\nfunc main() -> int { return 0 }\n`);
+      const result = spawnSync(vj, ['check', input], { cwd: work, encoding: 'utf8' });
+      if (result.status !== 0) throw new Error(`std.${module}.${name}: ${result.stderr || result.stdout}`);
+      count++;
+    }
+  }
+  if (count === 0) throw new Error('No declarations checked');
+  console.log(`Checked ${count} API declaration imports`);
+} finally {
+  await rm(work, { recursive: true, force: true });
+}

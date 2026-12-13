@@ -1,0 +1,10 @@
+import io from "std.io"
+import json from "std.json"
+
+func main() -> int {
+    let document = "{\"name\":\"VJ\"}"
+    if json.isValid(document) {
+        io.print(json.objectGetString(json.parseValue(document), "name"))
+    }
+    return 0
+}

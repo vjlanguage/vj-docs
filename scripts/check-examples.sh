@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+set -euo pipefail
+root="$(cd "$(dirname "$0")/.." && pwd)"
+vj="${VJ_BIN:?Set VJ_BIN to the released vj executable}"
+case "$vj" in /*) ;; *) echo 'VJ_BIN must be an absolute path' >&2; exit 2;; esac
+work="$(mktemp -d)"
+trap 'rm -rf "$work"' EXIT
+for example in hello functions branches loops strings json bytes files async; do
+  case "$example" in
+    hello) expected='Hello, VJ!' ;;
+    functions) expected='42' ;;
+    branches) expected='positive' ;;
+    loops) expected='6' ;;
+    strings) expected='VJ LANGUAGE' ;;
+    json) expected='VJ' ;;
+    bytes) expected='2' ;;
+    files) expected='Hello, file!' ;;
+    async) expected='Hello, async VJ!' ;;
+  esac
+  cp "$root/examples/$example.vj" "$work/$example.vj"
+  output="$(cd "$work" && "$vj" run "$example.vj")"
+  if [[ "$output" != "$expected" ]]; then
+    printf '%s: expected %s, got %s\n' "$example" "$expected" "$output" >&2
+    exit 1
+  fi
+  printf 'PASS %s\n' "$example"
+done

@@ -1,0 +1,27 @@
+# VJ Language documentation
+
+The public documentation site for VJ Language: installation, tutorials and a standard-library API reference. The site is built with [Starlight](https://starlight.astro.build/) and deployed to GitHub Pages.
+
+## Develop
+
+Node.js 24 or newer and npm are required.
+
+```sh
+npm ci
+npm run dev
+npm run build
+```
+
+The production site is available at <https://vjlanguage.github.io/vj-docs/>. English and Simplified Chinese content lives under `src/content/docs/`; runnable VJ examples live in `examples/`. The API reference describes the v1.0.0-rc.2 release. Its declaration import checks establish name availability and do not replace behavioral tests.
+
+To run the tutorial examples with an extracted VJ release:
+
+```sh
+VJ_BIN=/absolute/path/to/vj bash scripts/check-examples.sh
+```
+
+VJ Language binaries and checksums are available from [GitHub Releases](https://github.com/vjlanguage/vj-language/releases).
+
+## License
+
+Apache-2.0; see [LICENSE](LICENSE).

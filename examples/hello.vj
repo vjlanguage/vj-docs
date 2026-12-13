@@ -1,0 +1,6 @@
+import io from "std.io"
+
+func main() -> int {
+    io.print("Hello, VJ!")
+    return 0
+}

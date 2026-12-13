@@ -1,0 +1,17 @@
+---
+title: "std.clock"
+---
+
+Clocks. Import this module with `import clock from "std.clock"`.
+
+The declarations below describe the v1.0.0-rc.2 standard library. Names were checked for import with the macOS ARM64 release; individual operations and other platforms may have different validation coverage.
+
+## Exported declarations
+
+```vj
+func now() -> int
+
+func unixTimeMilliseconds() -> int
+
+func monotonicTimeMilliseconds() -> int
+```

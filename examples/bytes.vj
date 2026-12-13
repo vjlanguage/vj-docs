@@ -1,0 +1,9 @@
+import io from "std.io"
+import bytes from "std.bytes"
+import string from "std.string"
+
+func main() -> int {
+    let data = bytes.fromString("VJ")
+    io.print(string.fromInt(bytes.len(data)))
+    return 0
+}

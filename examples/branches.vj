@@ -1,0 +1,13 @@
+import io from "std.io"
+
+func describe(value: int) -> string {
+    if value > 0 {
+        return "positive"
+    }
+    return "zero or negative"
+}
+
+func main() -> int {
+    io.print(describe(42))
+    return 0
+}

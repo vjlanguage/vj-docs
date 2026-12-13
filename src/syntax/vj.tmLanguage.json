@@ -1,0 +1,12 @@
+{
+  "name": "vj",
+  "scopeName": "source.vj",
+  "patterns": [
+    { "name": "comment.line.double-slash.vj", "match": "//.*$" },
+    { "name": "comment.block.vj", "begin": "/\\*", "end": "\\*/" },
+    { "name": "string.quoted.double.vj", "begin": "\"", "end": "\"", "patterns": [{ "name": "constant.character.escape.vj", "match": "\\\\." }] },
+    { "name": "keyword.control.vj", "match": "\\b(?:func|async|await|return|if|else|while|for|in|match|import|from|export|let|mut|struct|enum|type|throw|try|catch|true|false|null)\\b" },
+    { "name": "storage.type.vj", "match": "\\b(?:int|float|bool|string|void|any)\\b" },
+    { "name": "constant.numeric.vj", "match": "\\b[0-9]+(?:\\.[0-9]+)?\\b" }
+  ]
+}
