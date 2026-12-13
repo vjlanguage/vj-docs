@@ -25,3 +25,5 @@ func main() -> int {
     return 0
 }
 ```
+
+`object.keys(settings)` returns the keys in insertion order, and `object.keyCount(settings)` returns their count. `object.asObject(value)` converts a dynamic value to an object.

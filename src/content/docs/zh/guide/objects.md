@@ -25,3 +25,5 @@ func main() -> int {
     return 0
 }
 ```
+
+`object.keys(settings)` 按插入顺序返回键，`object.keyCount(settings)` 返回键的数量。`object.asObject(value)` 将动态值转换为对象。

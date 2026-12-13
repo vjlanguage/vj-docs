@@ -16,6 +16,10 @@ An integer division by zero is reported as a runtime failure. In a tested rc.2 m
 
 The rc.2 binary standard library does not include `std.args`. Programs using that module require a later release that provides it. The `vj` command's own options remain available through `vj --help`.
 
+## Dynamic objects in v1.0.0-rc.2
+
+The rc.2 binary standard library does not include `std.object`. Its [dynamic object tutorial](../../guide/objects/) describes a development build.
+
 ## Array destructuring in v1.0.0-rc.2
 
 On macOS ARM64, an array destructuring declaration such as `let [a, b] = [2, 4]` fails when the program is compiled. Bind elements separately with array indices in this release.
