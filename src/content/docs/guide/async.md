@@ -4,7 +4,7 @@ sidebar:
   order: 7
 ---
 
-An `async` function can be awaited from an asynchronous entry point. This example prints `Hello, async VJ!`.
+Calling an `async` function returns a `Task<T>`, where `T` is the function's declared return type. An asynchronous entry point can await that task. This example prints `Hello, async VJ!`.
 
 ```vj
 import io from "std.io"

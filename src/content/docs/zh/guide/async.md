@@ -4,7 +4,7 @@ sidebar:
   order: 7
 ---
 
-异步入口可以等待 `async` 函数。示例输出 `Hello, async VJ!`。
+调用 `async` 函数会返回 `Task<T>`，其中 `T` 是函数声明的返回类型。异步入口可以等待这个任务。示例输出 `Hello, async VJ!`。
 
 ```vj
 import io from "std.io"
