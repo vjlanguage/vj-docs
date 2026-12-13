@@ -20,3 +20,21 @@ func main() -> int {
     return 0
 }
 ```
+
+## Default parameter values
+
+A parameter can have a default value. When the caller omits it, the function uses that value; an explicit argument takes its place. This program prints `Hello, VJ!` and `Hello, Ada!`.
+
+```vj
+import io from "std.io"
+
+func greet(name: string = "VJ") -> string {
+    return `Hello, ${name}!`
+}
+
+func main() -> int {
+    io.print(greet())
+    io.print(greet("Ada"))
+    return 0
+}
+```

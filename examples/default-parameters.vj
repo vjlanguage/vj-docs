@@ -1,0 +1,11 @@
+import io from "std.io"
+
+func greet(name: string = "VJ") -> string {
+    return `Hello, ${name}!`
+}
+
+func main() -> int {
+    io.print(greet())
+    io.print(greet("Ada"))
+    return 0
+}

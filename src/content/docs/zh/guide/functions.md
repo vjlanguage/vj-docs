@@ -20,3 +20,21 @@ func main() -> int {
     return 0
 }
 ```
+
+## 参数默认值
+
+参数可以指定默认值。调用时省略该参数，函数就使用默认值；传入实参则使用实参。下面的程序依次输出 `Hello, VJ!` 和 `Hello, Ada!`。
+
+```vj
+import io from "std.io"
+
+func greet(name: string = "VJ") -> string {
+    return `Hello, ${name}!`
+}
+
+func main() -> int {
+    io.print(greet())
+    io.print(greet("Ada"))
+    return 0
+}
+```
