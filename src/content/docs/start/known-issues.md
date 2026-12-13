@@ -7,3 +7,7 @@ sidebar:
 ## Integer operators in v1.0.0-rc.2
 
 On macOS ARM64, the v1.0.0-rc.2 release accepts bitwise operators (`&`, `|`, `^`, `~`, `<<`, `>>`) and exponentiation (`**`) during checking, but execution reports that the operator is not implemented. Use an alternative implementation until a release with the fix is available.
+
+Mixed `int` and `float` arithmetic such as `2 + 0.5` also fails during execution lowering on macOS ARM64 rc.2. Use operands of the same numeric type in this release.
+
+An integer division by zero is reported as a runtime failure. In a tested rc.2 macOS ARM64 program, a surrounding `catch` did not intercept that failure; check the divisor before dividing.
