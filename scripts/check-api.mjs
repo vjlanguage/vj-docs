@@ -15,7 +15,7 @@ try {
     const source = await readFile(join(dir, file), 'utf8');
     const block = source.match(/```vj\n([\s\S]*?)\n```/)?.[1];
     if (!block) throw new Error(`Missing declarations: ${file}`);
-    const declarations = [...block.matchAll(/^(?:func|struct|enum|type)\s+([A-Za-z_]\w*)/gm)].map((m) => m[1]);
+    const declarations = [...block.matchAll(/^(?:async\s+func|func|struct|enum|type)\s+([A-Za-z_]\w*)/gm)].map((m) => m[1]);
     const reexports = source.split('## Re-exported types')[1] || '';
     declarations.push(...[...reexports.matchAll(/^- `([A-Za-z_]\w*)`/gm)].map((m) => m[1]));
     for (const name of declarations) {

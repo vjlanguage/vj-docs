@@ -14,6 +14,8 @@ func now() -> int
 func unixTimeMilliseconds() -> int
 
 func monotonicTimeMilliseconds() -> int
+
+async func sleep(milliseconds: int) -> void
 ```
 
 ## 接口说明（英文）
@@ -29,3 +31,7 @@ Return Unix time in milliseconds for timestamps and external protocols.
 ### `monotonicTimeMilliseconds`
 
 Return elapsed process time in milliseconds from an unspecified origin.
+
+### `sleep`
+
+Suspend the current async task for at least the requested duration.

@@ -31,3 +31,20 @@ for example in hello functions branches loops values structs strings json bytes 
   fi
   printf 'PASS %s\n' "$example"
 done
+
+cp "$root/examples/http-server.vj" "$work/http-server.vj"
+(cd "$work" && exec "$vj" run http-server.vj) >"$work/http-server.log" 2>&1 &
+server_pid=$!
+trap 'kill "$server_pid" 2>/dev/null || true; wait "$server_pid" 2>/dev/null || true; rm -rf "$work"' EXIT
+for attempt in {1..50}; do
+  if output="$(curl -fsS --max-time 1 http://127.0.0.1:18080/ 2>/dev/null)"; then
+    [[ "$output" == 'Hello, VJ!' ]] || { echo 'Unexpected HTTP response' >&2; exit 1; }
+    printf 'PASS http-server\n'
+    exit 0
+  fi
+  kill -0 "$server_pid" 2>/dev/null || { cat "$work/http-server.log" >&2; exit 1; }
+  sleep 0.1
+done
+cat "$work/http-server.log" >&2
+echo 'HTTP server did not respond' >&2
+exit 1

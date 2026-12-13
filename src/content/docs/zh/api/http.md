@@ -13,6 +13,12 @@ struct Server {
     handle: ServerHandle,
 }
 
+async func listen(config: ServerConfig, handler: Handler) -> Server
+
+async func listenNodeTargets(config: ServerConfig, handler: Handler) -> Server
+
+async func listenLiveNodeTargets(config: ServerConfig, handler: LiveHandler) -> Server
+
 func startLiveNodeTargets(config: ServerConfig, handler: LiveHandler) -> Task<ServerHandle>
 
 func liveWriteHead(response: ResponseHandle, status: int, headers: [Header]) -> bool
@@ -76,7 +82,7 @@ Commit status and headers before writing the body.
 
 ### `readSocketBytes`
 
-Write body bytes and return the writable state after admission.
+Read bytes from the socket identified by the server handle and socket ID.
 
 ### `liveWaitDrain`
 
