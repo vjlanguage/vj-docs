@@ -58,75 +58,75 @@ func tryLockAsync(path: string) -> Task<bool>
 func unlockAsync(path: string) -> Task<bool>
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `entryDirectory`
 
-Return the directory containing the source file passed to `vj run`.
+返回传给 `vj run` 的源文件所在目录。
 
 ### `currentDirectory`
 
-Return the process working directory captured when the process host starts.
+返回进程宿主启动时记录的工作目录。
 
 ### `absolutePath`
 
-Make a path absolute relative to the process working directory without resolving symlinks.
+以进程工作目录为基准生成绝对路径，不解析符号链接。
 
 ### `canonicalize`
 
-Resolve a path through the filesystem, following symlinks and requiring it to exist.
+通过文件系统解析路径并跟随符号链接；路径必须存在。
 
 ### `exists`
 
-Check whether a filesystem entry exists, propagating errors other than not-found.
+检查文件系统条目是否存在；除不存在以外的错误会向上传递。
 
 ### `metadata`
 
-Query file kind, byte length, and optional modification timestamps together.
+一并查询文件类型、字节长度和可选的修改时间戳。
 
 ### `isFile`
 
-Check whether a path resolves to a regular file. Missing paths return false.
+检查路径是否指向普通文件；路径不存在时返回 `false`。
 
 ### `isDirectory`
 
-Check whether a path resolves to a directory. Missing paths return false.
+检查路径是否指向目录；路径不存在时返回 `false`。
 
 ### `createDirectory`
 
-Create one directory. Existing directories count as success; parents are not created.
+创建单个目录。目录已存在时视为成功；不会创建父目录。
 
 ### `writeBytes`
 
-Write the complete byte sequence, creating or replacing the file.
+写入完整字节序列，创建文件或替换现有文件。
 
 ### `writeBytesNew`
 
-Create a new file exclusively and write its complete byte sequence.
+以独占方式创建新文件并写入完整字节序列。
 
 ### `removeFile`
 
-Remove a regular-file or symbolic-link entry. Missing paths count as success; directories and other non-file entries return false.
+删除普通文件或符号链接。路径不存在时视为成功；目录和其他非文件条目返回 `false`。
 
 ### `readText`
 
-Read a regular UTF-8 text file, propagating filesystem failures.
+读取普通 UTF-8 文本文件；文件系统错误会向上传递。
 
 ### `writePrivateBytesAsync`
 
-Atomically replace a file with owner-only read and write permissions.
+原子替换文件，并将读写权限限制为文件所有者。
 
 ### `commitFileAsync`
 
-Mark a scope-owned newly-created file as durable after its host-side commit.
+主机端提交后，将当前作用域持有的新建文件标记为持久化。
 
 ### `tryLockAsync`
 
-Try to acquire an exclusive advisory lock without waiting. The execution scope owns the lock.
+尝试立即获取排他性建议锁，不等待；锁由当前执行作用域持有。
 
 ### `unlockAsync`
 
-Release the current scope's lock. Keep the lock file in place so processes share one inode.
+释放当前作用域的锁。锁文件保留在原处，以便各进程共享同一个 inode。
 
 
 ## 重导出的类型

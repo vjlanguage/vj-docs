@@ -52,44 +52,44 @@ func split(value: string, delimiter: string) -> [string]
 func fromInt(value: int) -> string
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `byteLen`
 
-Return the UTF-8 storage length in bytes.
+返回 UTF-8 存储长度，单位为字节。
 
 ### `scalarLen`
 
-Return the number of Unicode scalar values in the string.
+返回字符串中 Unicode 标量的数量。
 
 ### `callableName`
 
-Return a stable display name for a callable value.
+返回可调用值的稳定显示名称。
 
 ### `len`
 
-Return the number of Unicode scalar values. Kept as the concise string length operation.
+返回 Unicode 标量的数量；这是简洁的字符串长度操作。
 
 ### `sliceScalars`
 
-Slice by Unicode scalar positions using a half-open [start, end) range.
+按 Unicode 标量位置截取半开区间 `[start, end)`。
 
 ### `substring`
 
-Slice by Unicode scalar positions using the established library spelling.
+按 Unicode 标量位置截取字符串，这是该操作的另一种库名称。
 
 ### `concatParts`
 
-Concatenate string parts in one allocation.
+通过一次分配连接多个字符串片段。
 
 ### `allAsciiIn`
 
-Return true when every byte in value is ASCII and occurs in allowed. This is intended for protocol tokens and identifiers, not Unicode text.
+当 `value` 的每个字节都是 ASCII 且出现在 `allowed` 中时返回 `true`。该操作适用于协议标记和标识符，不适用于一般 Unicode 文本。
 
 ### `indexOf`
 
-Return a Unicode scalar position or -1 when the needle is absent.
+返回匹配项的 Unicode 标量位置；未找到时返回 `-1`。
 
 ### `fromInt`
 
-Format a signed integer in base ten without locale-dependent separators.
+将有符号整数格式化为十进制字符串，不添加依赖区域设置的分隔符。

@@ -42,68 +42,68 @@ func objectGetObject(value: JsonValue, key: string) -> JsonValue
 func nodeType(value: JsonValue) -> string
 ```
 
-## 接口说明（英文）
+## 接口说明
 
 ### `parse`
 
-Parse JSON into dynamic VJ values. Invalid input is a runtime error.
+将 JSON 解析为动态 VJ 值；无效输入会产生运行时错误。
 
 ### `stringify`
 
-Serialize JSON-compatible VJ values, preserving object insertion order.
+序列化与 JSON 兼容的 VJ 值，并保留对象字段的插入顺序。
 
 ### `isValid`
 
-Return whether the complete input is one valid JSON document.
+判断整个输入是否为一个有效的 JSON 文档。
 
 ### `parseValue`
 
-Parse JSON into the recursive, statically checked JSON value type. Invalid input is a runtime error.
+将 JSON 解析为递归的静态检查 JSON 值类型；无效输入会产生运行时错误。
 
 ### `stringifyValue`
 
-Serialize a recursively typed JSON value.
+序列化递归类型的 JSON 值。
 
 ### `object`
 
-Construct an empty typed JSON object.
+构造一个空的类型化 JSON 对象。
 
 ### `objectGet`
 
-Read the last matching typed JSON object field. Ordered fields are retained by parsing, key enumeration and serialization, including duplicate names.
+读取类型化 JSON 对象中最后一个匹配的字段。解析、键枚举和序列化保留字段顺序，包括重复名称。
 
 ### `objectHas`
 
-Test a typed JSON object field.
+检查类型化 JSON 对象是否包含指定字段。
 
 ### `objectKeys`
 
-Return typed JSON object keys.
+返回类型化 JSON 对象的键。
 
 ### `objectSet`
 
-Set a typed JSON object field and return the updated object.
+设置类型化 JSON 对象的字段并返回更新后的对象。
 
 ### `objectRemove`
 
-Remove a typed JSON object field and return the updated object.
+移除类型化 JSON 对象的字段并返回更新后的对象。
 
 ### `objectGetString`
 
-Read a string field from a JSON object, returning an empty string when the field is absent or has another JSON type.
+读取 JSON 对象的字符串字段；字段不存在或类型不符时返回空字符串。
 
 ### `objectGetInteger`
 
-Read an integer field from a JSON object, returning zero when absent or when the field has another JSON type.
+读取 JSON 对象的整数字段；字段不存在或类型不符时返回零。
 
 ### `objectGetBool`
 
-Read a boolean field from a JSON object, returning false when absent or when the field has another JSON type.
+读取 JSON 对象的布尔字段；字段不存在或类型不符时返回 `false`。
 
 ### `objectGetObject`
 
-Read a nested object field. Non-object values map to an empty object.
+读取嵌套对象字段；非对象值映射为空对象。
 
 ### `nodeType`
 
-Return the stable JSON node kind used by diagnostics and framework code.
+返回用于诊断和框架代码的稳定 JSON 节点类型。
