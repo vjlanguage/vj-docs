@@ -8,6 +8,8 @@ sidebar:
 
 **当前版本：** v1.0.0-rc.3，适用于 Linux 和 macOS 的公开候选版。
 
+AI 智能体可通过 [llms.txt](../llms.txt) 查找全部 Markdown 文档，也可以获取[完整文档文本](../llms-full.txt)。
+
 - [安装 VJ](./start/install/)
 - [运行第一个程序](./start/first-program/)
 - [学习语言](./guide/functions/)

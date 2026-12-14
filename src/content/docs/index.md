@@ -8,6 +8,8 @@ Welcome to VJ Language. Learn how to install the public release, write VJ progra
 
 **Current release:** v1.0.0-rc.3, a public release candidate for Linux and macOS.
 
+AI agents can discover the complete Markdown documentation through [llms.txt](./llms.txt) or retrieve the [complete documentation text](./llms-full.txt).
+
 - [Install VJ](./start/install/)
 - [Run your first program](./start/first-program/)
 - [Explore the language](./guide/functions/)

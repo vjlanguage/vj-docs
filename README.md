@@ -12,7 +12,9 @@ npm run dev
 npm run build
 ```
 
-The production site is available at <https://vjlanguage.github.io/vj-docs/>. English and Simplified Chinese content lives under `src/content/docs/`; runnable VJ examples live in `examples/`. The API reference describes the v1.0.0-rc.2 release. Its declaration import checks establish name availability and do not replace behavioral tests.
+The production site is available at <https://vjlanguage.github.io/vj-docs/>. English and Simplified Chinese content lives under `src/content/docs/`; runnable VJ examples live in `examples/`. The API reference describes the v1.0.0-rc.3 release. Its declaration import checks establish name availability and do not replace behavioral tests.
+
+AI agents can discover every Markdown page through [llms.txt](https://vjlanguage.github.io/vj-docs/llms.txt), or retrieve the optional [complete text](https://vjlanguage.github.io/vj-docs/llms-full.txt). These files and the Markdown pages are generated from the same sources as the website during each build.
 
 To run the tutorial examples with an extracted VJ release:
 

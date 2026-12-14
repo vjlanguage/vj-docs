@@ -1,6 +1,7 @@
 import { defineConfig } from 'astro/config';
 import { readFileSync } from 'node:fs';
 import starlight from '@astrojs/starlight';
+import { agentDocs } from './scripts/agent-docs.mjs';
 
 export default defineConfig({
   site: 'https://vjlanguage.github.io',
@@ -8,6 +9,7 @@ export default defineConfig({
   integrations: [starlight({
     title: 'VJ Language',
     description: 'Learn VJ Language: installation, tutorials and API reference.',
+    head: [{ tag: 'link', attrs: { rel: 'describedby', type: 'text/plain', href: 'https://vjlanguage.github.io/vj-docs/llms.txt' } }],
     social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/vjlanguage/vj-language' }],
     locales: { root: { label: 'English', lang: 'en' }, zh: { label: '简体中文', lang: 'zh-CN' } },
     sidebar: [
@@ -17,5 +19,5 @@ export default defineConfig({
     ],
     customCss: ['./src/styles/custom.css'],
     expressiveCode: { shiki: { langs: [JSON.parse(readFileSync(new URL('./src/syntax/vj.tmLanguage.json', import.meta.url), 'utf8'))] } },
-  })],
+  }), agentDocs()],
 });

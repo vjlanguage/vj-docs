@@ -22,6 +22,7 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node scripts/check-links.mjs
+      - run: node scripts/check-agent-docs.mjs
       - run: node scripts/check-tutorials.mjs
       - name: Check examples and API imports against the published release
         run: |
