@@ -66,7 +66,7 @@ export function agentDocs() {
           sections.get(group).push(`- [${page.title.replace(/[\[\]]/g, '')}](${markdownUrl})`);
           full.push(`---\n\nSource: ${markdownUrl}\n\n${content}`);
         }
-        const header = '# VJ Language documentation\n\n> Official VJ language installation, tutorials and standard-library references for AI agents.\n\nUse the page links below to retrieve Markdown documentation. The VJ language distribution and release notes are available at https://github.com/vjlanguage/vj-language/releases.\n\n';
+        const header = `# VJ Language documentation\n\n> Official VJ language installation, tutorials and standard-library references for AI agents.\n\nUse the page links below to retrieve Markdown documentation. The [canonical, automatically updated index](${new URL('llms.txt', baseUrl).href}) is hosted on the documentation site. The VJ language distribution and release notes are available at https://github.com/vjlanguage/vj-language/releases.\n\n`;
         const index = header + [...sections].map(([name, links]) => `## ${name}\n\n${links.join('\n')}\n`).join('\n') + `\n## Complete text\n\n- [Full documentation](${new URL('llms-full.txt', baseUrl).href})\n`;
         await writeFile(join(outputRoot, 'llms.txt'), index);
         await writeFile(join(outputRoot, 'llms-full.txt'), `${index}\n${full.join('\n')}`);
