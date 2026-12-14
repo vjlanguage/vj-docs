@@ -16,6 +16,7 @@ const files = await walk(root);
 let checked = 0;
 for (const file of files) {
   const html = await readFile(file, 'utf8');
+  if (!html.trim()) throw new Error(`Empty HTML page: ${file.slice(root.length)}`);
   const page = '/' + file.slice(root.length + 1).replace(/index\.html$/, '');
   const url = new URL(`/vj-docs/${page.replace(/^\//, '')}`, 'https://vjlanguage.github.io');
   for (const match of html.matchAll(/(?:href|src)="([^"]+)"/g)) {

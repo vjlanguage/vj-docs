@@ -29,4 +29,4 @@ func main() -> int {
 }
 ```
 
-Use parentheses to make the intended order clear. Check a divisor before dividing or taking a remainder. See [known issues](../../start/known-issues/) for rc.2 limitations involving bitwise operators, exponentiation, mixed numeric arithmetic and division errors.
+Use parentheses to make the intended order clear. Check a divisor before dividing or taking a remainder.

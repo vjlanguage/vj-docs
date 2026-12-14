@@ -26,4 +26,4 @@ func main() -> int {
 }
 ```
 
-接下来可以学习[数组](../arrays/)、[结构体](../structs/)、[可空值](../nullable/)和[泛型函数](../generics/)。在 rc.2 中混合整数和浮点数运算前，请查看[已知问题](../../start/known-issues/)。
+接下来可以学习[数组](../arrays/)、[结构体](../structs/)、[可空值](../nullable/)和[泛型函数](../generics/)。

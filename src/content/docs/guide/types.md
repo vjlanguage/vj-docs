@@ -26,4 +26,4 @@ func main() -> int {
 }
 ```
 
-Continue with [arrays](../arrays/), [structs](../structs/), [nullable values](../nullable/) and [generic functions](../generics/). See [known issues](../../start/known-issues/) before combining integer and floating-point values in rc.2.
+Continue with [arrays](../arrays/), [structs](../structs/), [nullable values](../nullable/) and [generic functions](../generics/).
