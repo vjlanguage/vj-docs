@@ -10,17 +10,17 @@ Download `SHA256SUMS` from the same release and compare your archive digest with
 
 ```sh
 # macOS
-shasum -a 256 vj-v1.0.0-rc.2-macos-aarch64.tar.gz
+shasum -a 256 vj-v1.0.0-rc.3-macos-aarch64.tar.gz
 # Linux
-sha256sum vj-v1.0.0-rc.2-linux-x86_64.tar.gz
+sha256sum vj-v1.0.0-rc.3-linux-x86_64.tar.gz
 ```
 
 Extract the matching archive and run `bin/vj` from its directory. Keep the bundle's runner, libraries and standard library together. For example:
 
 ```sh
-tar -xzf vj-v1.0.0-rc.2-macos-aarch64.tar.gz
-cd vj-v1.0.0-rc.2-macos-aarch64
+tar -xzf vj-v1.0.0-rc.3-macos-aarch64.tar.gz
+cd vj-v1.0.0-rc.3-macos-aarch64
 ./bin/vj --version
 ```
 
-Use your platform's actual archive and directory name. The rc.2 macOS binaries are ad-hoc signed and are not notarized.
+Use your platform's actual archive and directory name. The rc.3 macOS binaries are ad-hoc signed and are not notarized.

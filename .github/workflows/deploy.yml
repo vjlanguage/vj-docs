@@ -25,13 +25,14 @@ jobs:
       - run: node scripts/check-tutorials.mjs
       - name: Check examples and API imports against the published release
         run: |
-          base=https://github.com/vjlanguage/vj-language/releases/download/v1.0.0-rc.2
-          curl -fsSLO "$base/vj-v1.0.0-rc.2-linux-x86_64.tar.gz"
+          base=https://github.com/vjlanguage/vj-language/releases/download/v1.0.0-rc.3
+          curl -fsSLO "$base/vj-v1.0.0-rc.3-linux-x86_64.tar.gz"
           curl -fsSLO "$base/SHA256SUMS"
-          grep ' vj-v1.0.0-rc.2-linux-x86_64.tar.gz$' SHA256SUMS | sha256sum -c -
-          tar -xzf vj-v1.0.0-rc.2-linux-x86_64.tar.gz
-          export VJ_BIN="$PWD/vj-v1.0.0-rc.2-linux-x86_64/bin/vj"
+          grep ' vj-v1.0.0-rc.3-linux-x86_64.tar.gz$' SHA256SUMS | sha256sum -c -
+          tar -xzf vj-v1.0.0-rc.3-linux-x86_64.tar.gz
+          export VJ_BIN="$PWD/vj-v1.0.0-rc.3-linux-x86_64/bin/vj"
           bash scripts/check-examples.sh
+          bash scripts/check-development-examples.sh
           bash scripts/check-cli.sh
           node scripts/check-api.mjs
       - uses: actions/upload-pages-artifact@v3

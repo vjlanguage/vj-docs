@@ -10,17 +10,17 @@ sidebar:
 
 ```sh
 # macOS
-shasum -a 256 vj-v1.0.0-rc.2-macos-aarch64.tar.gz
+shasum -a 256 vj-v1.0.0-rc.3-macos-aarch64.tar.gz
 # Linux
-sha256sum vj-v1.0.0-rc.2-linux-x86_64.tar.gz
+sha256sum vj-v1.0.0-rc.3-linux-x86_64.tar.gz
 ```
 
 解压后从目录中运行 `bin/vj`。请保留发行包内的运行器、库和标准库。以 macOS Apple 芯片为例：
 
 ```sh
-tar -xzf vj-v1.0.0-rc.2-macos-aarch64.tar.gz
-cd vj-v1.0.0-rc.2-macos-aarch64
+tar -xzf vj-v1.0.0-rc.3-macos-aarch64.tar.gz
+cd vj-v1.0.0-rc.3-macos-aarch64
 ./bin/vj --version
 ```
 
-其他平台请替换为实际下载的文件名。rc.2 macOS 二进制文件使用 ad-hoc 签名，尚未公证。
+其他平台请替换为实际下载的文件名。rc.3 macOS 二进制文件使用 ad-hoc 签名，尚未公证。

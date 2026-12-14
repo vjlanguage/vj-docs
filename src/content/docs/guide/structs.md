@@ -50,7 +50,7 @@ func main() -> int {
 
 ## Match struct fields
 
-> This example uses a development build. The first arm compares a field with a literal, and the second binds a field to `y`. Assertions pass without output.
+> The first arm compares a field with a literal, and the second binds a field to `y`. Assertions pass without output.
 
 ```vj
 struct Point { x: int, y: int }

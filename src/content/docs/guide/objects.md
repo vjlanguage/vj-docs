@@ -1,10 +1,9 @@
 ---
-title: "Dynamic objects (development)"
+title: "Dynamic objects"
 sidebar:
   order: 3
 ---
 
-> This tutorial describes a development build. The published v1.0.0-rc.2 release does not include `std.object`.
 
 Use `std.object` for string-keyed dynamic values. A key with a `null` value is still present; use `has` to distinguish it from a missing key. This example prints `VJ`.
 

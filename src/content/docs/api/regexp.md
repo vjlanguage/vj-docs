@@ -4,7 +4,7 @@ title: "std.regexp"
 
 Regular expressions. Import this module with `import regexp from "std.regexp"`.
 
-The declarations below describe the v1.0.0-rc.2 standard library. Names were checked for import with the macOS ARM64 release; individual operations and other platforms may have different validation coverage.
+The declarations below describe the v1.0.0-rc.3 standard library. Names were checked for import with the macOS ARM64 release; individual operations and other platforms may have different validation coverage.
 
 ## Exported declarations
 

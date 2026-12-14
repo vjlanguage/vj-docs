@@ -1,10 +1,9 @@
 ---
-title: "Array destructuring (development)"
+title: "Array destructuring"
 sidebar:
   order: 3
 ---
 
-> This tutorial describes a development build. The published v1.0.0-rc.2 macOS ARM64 release cannot compile array destructuring declarations.
 
 A destructuring declaration binds elements by position. A trailing `...rest` binds a new array containing the remaining values. The example checks that the rest array is independent of later changes to the original, and prints `6` and `2`.
 
@@ -65,7 +64,7 @@ func main() -> int {
 
 ## Destructure in a loop
 
-A `for ... in` loop can bind a pattern for each array element. This development-build example uses both a trailing array and a nested pattern, and prints `21`.
+A `for ... in` loop can bind a pattern for each array element. This example uses both a trailing array and a nested pattern, and prints `21`.
 
 ```vj
 import io from "std.io"

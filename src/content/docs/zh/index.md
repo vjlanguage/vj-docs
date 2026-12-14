@@ -6,7 +6,7 @@ sidebar:
 
 欢迎使用 VJ Language。这里介绍如何安装公开发行版、编写 VJ 程序并查阅标准库。
 
-**当前版本：** v1.0.0-rc.2，适用于 Linux 和 macOS 的公开候选版。
+**当前版本：** v1.0.0-rc.3，适用于 Linux 和 macOS 的公开候选版。
 
 - [安装 VJ](./start/install/)
 - [运行第一个程序](./start/first-program/)

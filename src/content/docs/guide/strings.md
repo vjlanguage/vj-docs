@@ -19,7 +19,7 @@ func main() -> int {
 
 ## Iterate over characters
 
-> This development-build example visits each Unicode scalar value as a string. The empty string produces no iterations; the program prints `OK`.
+> This example visits each Unicode scalar value as a string. The empty string produces no iterations; the program prints `OK`.
 
 ```vj
 import io from "std.io"

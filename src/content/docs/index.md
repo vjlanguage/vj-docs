@@ -6,7 +6,7 @@ sidebar:
 
 Welcome to VJ Language. Learn how to install the public release, write VJ programs, and explore its standard library.
 
-**Current release:** v1.0.0-rc.2, a public release candidate for Linux and macOS.
+**Current release:** v1.0.0-rc.3, a public release candidate for Linux and macOS.
 
 - [Install VJ](./start/install/)
 - [Run your first program](./start/first-program/)

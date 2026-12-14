@@ -27,6 +27,7 @@ try {
       const input = join(work, 'check.vj');
       await writeFile(input, `import { ${name} } from "std.${module}"\nfunc main() -> int { return 0 }\n`);
       const result = spawnSync(vj, ['check', input], { cwd: work, encoding: 'utf8' });
+      if (result.error) throw result.error;
       if (result.status !== 0) throw new Error(`std.${module}.${name}: ${result.stderr || result.stdout}`);
       count++;
     }

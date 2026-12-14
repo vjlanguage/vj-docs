@@ -1,10 +1,9 @@
 ---
-title: "Command-line arguments (development)"
+title: "Command-line arguments"
 sidebar:
   order: 12
 ---
 
-> This tutorial describes a development build. The published v1.0.0-rc.2 release does not include `std.args`; use a future release that includes this module.
 
 A VJ program can declare command-line arguments with `std.args`. The following program requires a name and prints a greeting. It handles help requests and returns a nonzero status when parsing fails.
 
@@ -31,7 +30,7 @@ func main() -> int {
 }
 ```
 
-Save the program as `greet.vj` and run it with a build that includes `std.args`:
+Save the program as `greet.vj` and run it with a distribution that includes `std.args`:
 
 ```sh
 vj run greet.vj -- VJ
