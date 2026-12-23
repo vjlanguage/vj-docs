@@ -26,7 +26,7 @@ jobs:
       - run: node scripts/check-tutorials.mjs
       - name: Check examples and API imports against the published release
         run: |
-          release=$(sed -nE 's/.*bundled with (v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)\.*/\1/p' src/content/docs/api/index.md)
+          release=$(grep -oE 'bundled with v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?' src/content/docs/api/index.md | head -1 | cut -d' ' -f3)
           test -n "$release"
           archive="vj-${release}-linux-x86_64.tar.gz"
           base="https://github.com/vjlanguage/vj-language/releases/download/${release}"
