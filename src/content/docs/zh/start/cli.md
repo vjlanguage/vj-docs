@@ -17,3 +17,6 @@ sidebar:
 | `./bin/vj build hello.vj --emit executable -o hello` | 构建独立可执行文件。 |
 | `./bin/vj build hello.vj --emit executable --aot -o hello` | 构建独立 AOT 可执行文件。 |
 | `./bin/vj build-info` | 查看构建配置。 |
+| `./bin/vjpm --help` | 查看包管理命令和依赖来源配置。 |
+
+精确版本的 HTTPS 安装与本地工作区说明见[包与依赖](../../guide/packages/)。
