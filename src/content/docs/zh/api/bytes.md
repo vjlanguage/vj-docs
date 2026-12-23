@@ -4,7 +4,7 @@ title: "std.bytes"
 
 导入方式：`import bytes from "std.bytes"`。
 
-以下声明对应 v1.0.0-rc.3 标准库，并已使用 macOS ARM64 发行包检查导入。导入检查不代表每个操作或其他平台均已验证。
+以下声明对应 v1.0.0-rc.4 标准库，并已使用 macOS ARM64 rc.4 候选包检查导入。导入检查不代表每个操作或其他平台均已验证。
 
 ## 导出声明
 
@@ -22,6 +22,8 @@ func startsWith(value: Bytes, prefix: Bytes) -> bool
 func contains(value: Bytes, needle: Bytes) -> bool
 
 func containsAsciiIgnoreCase(value: Bytes, needle: string) -> bool
+
+func concat(left: Bytes, right: Bytes) -> Bytes
 ```
 
 ## 接口说明
@@ -53,3 +55,7 @@ func containsAsciiIgnoreCase(value: Bytes, needle: string) -> bool
 ### `containsAsciiIgnoreCase`
 
 在字节序列中忽略 ASCII 大小写搜索文本，无需整个序列是 UTF-8。
+
+### `concat`
+
+无需解码不完整的 UTF-8 字节片段，即可拼接两个字节序列。

@@ -4,7 +4,7 @@ title: "std.bytes"
 
 Byte sequences. Import this module with `import bytes from "std.bytes"`.
 
-The declarations below describe the v1.0.0-rc.3 standard library. Names were checked for import with the macOS ARM64 release; individual operations and other platforms may have different validation coverage.
+The declarations below describe the v1.0.0-rc.4 standard library. Names were checked for import with the macOS ARM64 rc.4 candidate; individual operations and other platforms may have different validation coverage.
 
 ## Exported declarations
 
@@ -22,6 +22,8 @@ func startsWith(value: Bytes, prefix: Bytes) -> bool
 func contains(value: Bytes, needle: Bytes) -> bool
 
 func containsAsciiIgnoreCase(value: Bytes, needle: string) -> bool
+
+func concat(left: Bytes, right: Bytes) -> Bytes
 ```
 
 ## Usage notes
@@ -53,3 +55,7 @@ Report whether the byte sequence contains the given bytes.
 ### `containsAsciiIgnoreCase`
 
 Search bytes for an ASCII text needle without requiring the payload to be UTF-8.
+
+### `concat`
+
+Join two byte sequences without decoding partial UTF-8 chunks.
