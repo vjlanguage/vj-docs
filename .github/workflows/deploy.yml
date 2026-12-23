@@ -26,12 +26,15 @@ jobs:
       - run: node scripts/check-tutorials.mjs
       - name: Check examples and API imports against the published release
         run: |
-          base=https://github.com/vjlanguage/vj-language/releases/download/v1.0.0-rc.3
-          curl -fsSLO "$base/vj-v1.0.0-rc.3-linux-x86_64.tar.gz"
+          release=$(sed -nE 's/.*bundled with (v[0-9]+\.[0-9]+\.[0-9]+(-[0-9A-Za-z.-]+)?)\.*/\1/p' src/content/docs/api/index.md)
+          test -n "$release"
+          archive="vj-${release}-linux-x86_64.tar.gz"
+          base="https://github.com/vjlanguage/vj-language/releases/download/${release}"
+          curl -fsSLO "$base/$archive"
           curl -fsSLO "$base/SHA256SUMS"
-          grep ' vj-v1.0.0-rc.3-linux-x86_64.tar.gz$' SHA256SUMS | sha256sum -c -
-          tar -xzf vj-v1.0.0-rc.3-linux-x86_64.tar.gz
-          export VJ_BIN="$PWD/vj-v1.0.0-rc.3-linux-x86_64/bin/vj"
+          grep " $archive\$" SHA256SUMS | sha256sum -c -
+          tar -xzf "$archive"
+          export VJ_BIN="$PWD/vj-${release}-linux-x86_64/bin/vj"
           bash scripts/check-examples.sh
           bash scripts/check-development-examples.sh
           bash scripts/check-cli.sh
