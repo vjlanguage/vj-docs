@@ -6,6 +6,12 @@ vj="${VJ_BIN:?Set VJ_BIN to the candidate vj executable}"
 case "$vj" in /*) ;; *) echo 'VJ_BIN must be an absolute path' >&2; exit 2;; esac
 work="$(mktemp -d)"
 trap 'rm -rf "$work"' EXIT
+modes=(executable)
+if "$vj" build-info --json | grep -q '"llvmAvailable":true'; then
+  modes+=(aot)
+else
+  echo 'SKIP AOT smoke: LLVM backend unavailable for this release target'
+fi
 
 check_parser() {
   local help
@@ -40,7 +46,7 @@ for source in "$root"/examples/development/*.vj; do
   output="$("$vj" run "$example.vjp" -- "${args[@]}")"
   [[ "$output" == "$expected" ]] || { printf '%s program: unexpected output %q\n' "$example" "$output" >&2; exit 1; }
   if [[ "$example" == command-line ]]; then check_parser "$vj" run "$example.vjp" --; fi
-  for mode in executable aot; do
+  for mode in "${modes[@]}"; do
     flags=(--emit executable)
     if [[ "$mode" == aot ]]; then flags+=(--aot); fi
     "$vj" build "$example.vj" "${flags[@]}" -o "$example-$mode" >&2
@@ -48,5 +54,5 @@ for source in "$root"/examples/development/*.vj; do
     [[ "$output" == "$expected" ]] || { printf '%s %s: unexpected output %q\n' "$example" "$mode" "$output" >&2; exit 1; }
     if [[ "$example" == command-line ]]; then check_parser "./$example-$mode"; fi
   done
-  printf 'PASS %s: source, program, executable, AOT\n' "$example"
+  printf 'PASS %s: source, program, %s\n' "$example" "${modes[*]}"
 done
