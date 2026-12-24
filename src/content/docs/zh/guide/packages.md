@@ -4,11 +4,11 @@ sidebar:
   order: 20
 ---
 
-v1.0.0-rc.4 候选包包含 `bin/vjpm`。独立项目可以从显式配置的 HTTPS registry 安装精确 SemVer 版本的 VJ 编译包。CLI 没有默认 registry 地址；只有运营者发布了与当前 VJ 版本和平台目标匹配的产物，包才能安装。
+VJ v1.1.0 随发行包提供 `bin/vjpm`。包管理器会先解析项目的完整依赖图，再安装并写入 `vj.lock`。可在独立 registry [packages.vjlang.com](https://packages.vjlang.com/) 查找已发布的包。
 
 ## 安装 registry 包
 
-在项目的 `vj.json` 中声明直接依赖。版本应来自 registry API；下面的 `sampleLib` 仅为占位名称。
+在项目的 `vj.json` 中声明直接依赖。Registry 依赖使用目录 API 返回的精确 SemVer 版本：
 
 ```json
 {
@@ -17,26 +17,39 @@ v1.0.0-rc.4 候选包包含 `bin/vjpm`。独立项目可以从显式配置的 HT
   "version": "1.0.0",
   "entry": "src/main.vj",
   "exports": { ".": "src/main.vj" },
-  "dependencies": { "sampleLib": "1.2.3" }
+  "dependencies": { "backendBoot": "0.1.1" }
 }
 ```
 
-配置 registry 地址，以及私有对象存储重定向所使用的可信 HTTPS origin。两项配置均由运营者提供；`VJPM_ARTIFACT_ORIGIN` 不包含路径。
+VJPM v1.1.0 默认使用 VJ registry 及其可信产物 origin。使用其他 registry 时再设置这两个值；它们都必须是无路径的 HTTPS origin，且产物 origin 必须与包下载重定向的主机一致。
 
 ```sh
-export VJPM_REGISTRY=https://REGISTRY_ORIGIN
-export VJPM_ARTIFACT_ORIGIN=https://OBJECT_STORAGE_ORIGIN
 vjpm install
 vjpm install --frozen
 ```
 
-在项目目录执行命令，并确保 `vjpm` 在 `PATH` 中；也可把 `vjpm` 替换为解压后发行包的实际二进制路径。首次安装解析可达依赖图并写入 `vj.lock`。将 `vj.json` 和 `vj.lock` 一起提交。`--frozen` 要求锁文件存在，检查依赖边与清单一致，并重新获取锁定的 registry 产物，不改写锁文件。整个依赖图中同名包只选一个版本；版本冲突、循环、目标产物缺失或 VJ 版本不兼容都会使安装失败。
+使用自定义 registry 时，安装前设置两个 origin：
 
-独立 VJ registry 计划使用 `https://packages.vjlang.com`。部署后，站点目录与 `/agent-install.txt` 可供编程智能体发现版本和平台目标。在包正式发布前，目录为空是正常状态。
+```sh
+export VJPM_REGISTRY=https://REGISTRY_ORIGIN
+export VJPM_ARTIFACT_ORIGIN=https://OBJECT_STORAGE_ORIGIN
+```
 
-## 本地工作区依赖图
+在项目目录执行命令，并确保 `vjpm` 在 `PATH` 中；也可使用发行包内的二进制文件。首次安装会解析直接与传递依赖并生成 `vj.lock`；请同时提交清单和锁文件。`--frozen` 要求锁文件存在，检查锁文件与清单及依赖图一致，然后重新获取锁定产物且不改写锁文件。
 
-工作区根目录显式列出成员。每个成员分别声明名称、版本和直接依赖；依赖路径相对于声明它的成员解析：
+一个依赖图中同名包只能选择一个版本。循环、缺少版本或目标产物、版本冲突，以及依赖包要求其他 VJ 版本，都会导致安装失败。
+
+## 本地路径与工作区
+
+独立项目可以通过相对于清单文件的路径声明本地包：
+
+```json
+"dependencies": { "domain": { "path": "../packages/domain" } }
+```
+
+路径可以指向项目根目录之外的同级目录。根项目的锁文件会记录路径和该包的传递依赖边。
+
+工作区根目录显式列出成员。每个成员单独声明名称、版本和依赖；路径相对于声明它的成员解析：
 
 ```json
 {
@@ -45,6 +58,10 @@ vjpm install --frozen
 }
 ```
 
-例如，`apps/api/vj.json` 可以声明 `"dependencies": { "domain": { "path": "../../packages/domain" } }`；`packages/domain/vj.json` 可以使用 `{ "path": "../store" }` 依赖 `store`。根目录拥有唯一的 `vj.lock`。在根目录执行 `vjpm install` 以验证并锁定依赖图；`vjpm install --frozen` 检查清单是否仍与锁文件一致。工作区成员保留在原目录，不复制到 `vj_packages`。
+例如 `apps/api/vj.json` 可以声明 `"domain": { "path": "../../packages/domain" }`，而 `packages/domain/vj.json` 可以通过 `"path": "../store"` 依赖 store。工作区依赖图可以同时包含本地成员和精确版本的 registry 包。单个根目录 `vj.lock` 会记录本地与远端依赖边；工作区成员保留原位，registry 包安装到 `vj_packages/`。
 
-rc.4 候选版尚不支持在同一工作区混用 registry 依赖与本地成员。独立项目的路径依赖，以及工作区的 `add`、`update` 和 `remove` 命令，也不属于当前 CLI 契约。目录里的包必须通过清单中的依赖边显式声明。
+## 发布包
+
+注册 registry 账号后，使用注册时发放的 publisher key 登录 [packages.vjlang.com](https://packages.vjlang.com/)。请妥善保管该 key。账号可以直接发布包；MVP 会检查包格式和目标产物，不设人工审核队列。包名由首次发布者持有。
+
+VJ 官方包通过运营者发布 API 发布。第三方包由对应账号发布，上传完成后进入公开目录。

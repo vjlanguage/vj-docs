@@ -4,11 +4,11 @@ sidebar:
   order: 20
 ---
 
-The v1.0.0-rc.4 candidate includes `bin/vjpm`. A standalone project can install exact SemVer versions of compiled VJ packages from an explicitly configured HTTPS registry. The registry has no default origin, and a package is installable only after its operator publishes an artifact for the matching VJ release and platform target.
+VJ v1.1.0 ships `bin/vjpm`. The package manager resolves a project's complete dependency graph before installing it and records the result in `vj.lock`. Use the independent registry at [packages.vjlang.com](https://packages.vjlang.com/) to discover published packages.
 
 ## Install a registry package
 
-Declare direct dependencies in the project's `vj.json`. Use a version returned by the registry API; `sampleLib` below is a placeholder.
+Declare direct dependencies in the project's `vj.json`. Registry dependencies use an exact SemVer version returned by the catalog API:
 
 ```json
 {
@@ -17,26 +17,39 @@ Declare direct dependencies in the project's `vj.json`. Use a version returned b
   "version": "1.0.0",
   "entry": "src/main.vj",
   "exports": { ".": "src/main.vj" },
-  "dependencies": { "sampleLib": "1.2.3" }
+  "dependencies": { "backendBoot": "0.1.1" }
 }
 ```
 
-Configure the registry origin and the trusted HTTPS origin for its private object-storage redirects. The operator provides both values. `VJPM_ARTIFACT_ORIGIN` is an origin without a path.
+VJPM v1.1.0 uses the VJ registry and its trusted artifact origin by default. Set these values when you use a different registry; each must be an HTTPS origin with no path, and the artifact origin must match the host used for package redirects.
 
 ```sh
-export VJPM_REGISTRY=https://REGISTRY_ORIGIN
-export VJPM_ARTIFACT_ORIGIN=https://OBJECT_STORAGE_ORIGIN
 vjpm install
 vjpm install --frozen
 ```
 
-Run the commands from the project directory with `vjpm` on `PATH`, or replace `vjpm` with the path to the extracted release binary. The first install selects the reachable dependency graph and writes `vj.lock`. Commit `vj.json` and `vj.lock`. `--frozen` requires that lock, validates its dependency edges against the manifest and fetches the locked registry artifacts again without rewriting it. One package name has one selected version in the graph; version conflicts, cycles, missing target artifacts and incompatible VJ releases fail installation.
+For a custom registry, configure both origins before installing:
 
-The independent VJ registry is planned at `https://packages.vjlang.com`. After deployment, its catalog and `/agent-install.txt` provide version and target discovery for coding agents. Until the catalog contains a published package, an empty result is expected.
+```sh
+export VJPM_REGISTRY=https://REGISTRY_ORIGIN
+export VJPM_ARTIFACT_ORIGIN=https://OBJECT_STORAGE_ORIGIN
+```
 
-## Local workspace graph
+Run commands from the project directory with `vjpm` on `PATH`, or use the binary in the extracted release bundle. The first install resolves direct and transitive dependencies and writes `vj.lock`; commit both files. `--frozen` requires the lock, checks it against the manifest and dependency graph, and fetches the locked artifacts again without rewriting the lock.
 
-A workspace root declares its members explicitly. Each member declares its own name, version and direct dependencies. Paths are relative to the member that declares them:
+One package name has one selected version in a dependency graph. Cycles, missing versions or target artifacts, conflicting versions, and packages requiring another VJ release make installation fail.
+
+## Local paths and workspaces
+
+A standalone project can declare a local package with a path relative to the project manifest:
+
+```json
+"dependencies": { "domain": { "path": "../packages/domain" } }
+```
+
+The path may point to a sibling directory outside the project root. The root project's lock file records the path and the package's transitive edges.
+
+A workspace root explicitly lists its members. Each member declares its own name, version and dependencies. Paths are relative to the member that declares them:
 
 ```json
 {
@@ -45,6 +58,10 @@ A workspace root declares its members explicitly. Each member declares its own n
 }
 ```
 
-For example, `apps/api/vj.json` can contain `"dependencies": { "domain": { "path": "../../packages/domain" } }`; `packages/domain/vj.json` can point to `store` with `{ "path": "../store" }`. The root owns one `vj.lock`. Run `vjpm install` at the root to validate and lock the graph; `vjpm install --frozen` checks that the manifests still match it. Workspace members stay in place instead of being copied into `vj_packages`.
+For example, `apps/api/vj.json` can declare `"domain": { "path": "../../packages/domain" }`, and `packages/domain/vj.json` can point to `store` with `"path": "../store"`. Workspace dependencies may combine local members and exact-version registry packages. One root `vj.lock` records local and remote graph edges; workspace members remain in place and registry packages install under `vj_packages/`.
 
-The rc.4 candidate does not combine registry dependencies with local workspace members. Standalone path dependencies and workspace `add`, `update` and `remove` commands are also outside the current CLI contract. A package directory does not become a dependency unless the manifest declares its edge.
+## Publish a package
+
+Create a registry account, then use the publisher key issued at registration to sign in at [packages.vjlang.com](https://packages.vjlang.com/). Keep the key private. The account can publish packages directly; the MVP performs package-format and target checks and does not use a manual review queue. Package names are owned by their first publisher.
+
+Official VJ packages use the operator publication API. Third-party packages are published by their account and appear in the public catalog after the upload completes.

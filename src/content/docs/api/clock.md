@@ -4,7 +4,7 @@ title: "std.clock"
 
 Clocks. Import this module with `import clock from "std.clock"`.
 
-The declarations below describe the v1.0.0-rc.4 standard library. Names were checked for import with the macOS ARM64 rc.4 candidate; individual operations and other platforms may have different validation coverage.
+The declarations below describe the v1.1.0 standard library. Names were checked for import with the macOS ARM64 v1.1.0 release; individual operations and other platforms may have different validation coverage.
 
 ## Exported declarations
 

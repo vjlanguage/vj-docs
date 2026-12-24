@@ -6,7 +6,7 @@ sidebar:
 
 Welcome to VJ Language. Learn how to install VJ, write programs, and explore its standard library.
 
-**Documented candidate:** v1.0.0-rc.4 for Linux and macOS. Check [GitHub Releases](https://github.com/vjlanguage/vj-language/releases) for the latest published build.
+**Documented release:** v1.1.0 for Linux and macOS. Check [GitHub Releases](https://github.com/vjlanguage/vj-language/releases) for the latest published build.
 
 AI agents can discover the complete Markdown documentation through [llms.txt](./llms.txt) or retrieve the [complete documentation text](./llms-full.txt).
 

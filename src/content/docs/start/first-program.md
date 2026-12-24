@@ -30,4 +30,4 @@ Build a standalone AOT executable:
 ./hello
 ```
 
-The rc.4 candidate supports this path without the LLVM backend.
+The v1.1.0 release supports this path without the LLVM backend.
