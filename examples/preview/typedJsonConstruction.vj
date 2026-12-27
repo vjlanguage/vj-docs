@@ -1,0 +1,12 @@
+import { JsonValue } from "std.jsonValue"
+import json from "std.json"
+
+func response(name: string, scores: [int]) -> JsonValue {
+    return {name, scores, active: true, note: null}
+}
+
+func main() -> int {
+    let value = response("VJ", [1, 2])
+    assert(json.stringifyValue(value) == "{\"name\":\"VJ\",\"scores\":[1,2],\"active\":true,\"note\":null}", "typed JSON")
+    return 0
+}

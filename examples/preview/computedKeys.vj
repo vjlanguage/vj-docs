@@ -1,0 +1,11 @@
+import object from "std.object"
+
+func main() -> int {
+    let name = "VJ";
+    let key = "language";
+    let base = {active: true};
+    let value = {...base, [key]: name, name};
+    assert(object.get(value, "language") == "VJ" && object.get(value, "active") == true,
+        "computed keys and ordered shallow composition");
+    return 0;
+}

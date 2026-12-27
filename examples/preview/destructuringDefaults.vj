@@ -1,0 +1,8 @@
+func main() -> int {
+    let settings = {present: null, retries: 0};
+    let {name = "VJ", present = "fallback", retries = 3} = settings;
+    let [first = 7] = [];
+    assert(name == "VJ" && present == null && retries == 0 && first == 7,
+        "only absent fields and array elements select defaults");
+    return 0;
+}

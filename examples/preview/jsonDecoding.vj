@@ -1,0 +1,22 @@
+import { Result } from "std.result"
+import json from "std.json"
+
+struct Settings { name: string; retries: int; note: string?; }
+
+func readSettings(text: string) -> Result<Settings, string> {
+    let defaults = json.parseValue("{\"retries\":3}");
+    let settings = try json.decode<Settings>(json.parseValue(text), defaults);
+    return Result::Ok(settings);
+}
+
+func main() -> int {
+    let result = readSettings("{\"name\":\"VJ\"}");
+    match result {
+        Result::Ok(settings) => {
+            assert(settings.name == "VJ" && settings.retries == 3 && settings.note == null,
+                "decode uses missing-field defaults and optional absence");
+        },
+        Result::Err(error) => { throw error; }
+    }
+    return 0;
+}
