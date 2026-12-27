@@ -107,3 +107,19 @@ func nodeType(value: JsonValue) -> string
 ### `nodeType`
 
 返回用于诊断和框架代码的稳定 JSON 节点类型。
+
+## 语法简化预览
+
+VJ v1.2.0-rc.2 开发版本新增以下 API，与上面的 v1.1.0 声明分开列出。
+
+```vj
+func decode<T>(value: JsonValue, defaults: JsonValue? = null) -> Result<T, string>
+func objectFind(value: JsonValue, key: string) -> Option<JsonValue>
+func findPath(value: JsonValue, keys: [string]) -> Option<JsonValue>
+func withDefaults(value: JsonValue, defaults: JsonValue) -> JsonValue
+```
+
+`decode` 按目标类型检查值，并在错误中提供字段或数组下标路径。`objectFind`
+和 `findPath` 区分缺失与显式 null，路径的每一段都按原样作为键名。
+`withDefaults` 只填补缺失键，保留已有的 null、false、零和空字符串。
+参见 [JSON 指南](../../guide/json/)。

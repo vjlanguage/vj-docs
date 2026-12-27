@@ -84,3 +84,21 @@ func main() -> int {
     return 0
 }
 ```
+
+## Declaration defaults (preview)
+
+Preview: VJ v1.2.0-rc.2 syntax-simplification development builds.
+Missing keys and out-of-range elements select a lazy default. Present null,
+false, zero and empty strings retain their values. The initializer runs once.
+Defaults run in pattern order and can use preceding or outer bindings.
+
+```vj
+func main() -> int {
+    let settings = {present: null, retries: 0};
+    let {name = "VJ", present = "fallback", retries = 3} = settings;
+    let [first = 7] = [];
+    assert(name == "VJ" && present == null && retries == 0 && first == 7,
+        "only absent fields and array elements select defaults");
+    return 0;
+}
+```

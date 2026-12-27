@@ -84,3 +84,20 @@ func main() -> int {
     return 0
 }
 ```
+
+## 声明解构的默认值（预览）
+
+预览：VJ v1.2.0-rc.2 语法简化开发版本。
+缺失键或越界数组元素才会触发惰性默认值。已有的 null、false、零和空字符串
+会被保留。初始化表达式只运行一次；默认值按模式顺序运行，可引用前面的绑定或外层变量。
+
+```vj
+func main() -> int {
+    let settings = {present: null, retries: 0};
+    let {name = "VJ", present = "fallback", retries = 3} = settings;
+    let [first = 7] = [];
+    assert(name == "VJ" && present == null && retries == 0 && first == 7,
+        "only absent fields and array elements select defaults");
+    return 0;
+}
+```

@@ -107,3 +107,20 @@ Read a nested object field. Non-object values map to an empty object.
 ### `nodeType`
 
 Return the stable JSON node kind used by diagnostics and framework code.
+
+## Syntax simplification preview
+
+VJ v1.2.0-rc.2 development builds add these APIs. They are separate from the
+v1.1.0 declarations above.
+
+```vj
+func decode<T>(value: JsonValue, defaults: JsonValue? = null) -> Result<T, string>
+func objectFind(value: JsonValue, key: string) -> Option<JsonValue>
+func findPath(value: JsonValue, keys: [string]) -> Option<JsonValue>
+func withDefaults(value: JsonValue, defaults: JsonValue) -> JsonValue
+```
+
+`decode` checks the requested type and returns field/index errors. `objectFind`
+and `findPath` distinguish absence from explicit null. Path segments are literal
+keys. `withDefaults` fills missing keys without replacing present null or falsy
+values. See the [JSON guide](../../guide/json/).

@@ -2,9 +2,7 @@ import io from "std.io"
 import object from "std.object"
 
 func main() -> int {
-    let settings = object.create()
-    let _ = object.set(settings, "name", "VJ")
-    let _ = object.set(settings, "note", null)
+    let settings = {name: "VJ", note: null}
     if object.has(settings, "name") {
         io.print(object.get(settings, "name") as string)
     }

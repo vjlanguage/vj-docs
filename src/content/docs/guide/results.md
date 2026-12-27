@@ -24,3 +24,12 @@ func main() -> int {
     return 0
 }
 ```
+
+## Propagate an error (preview)
+
+Preview: VJ v1.2.0-rc.2 syntax-simplification development builds.
+`let value = try operation()` unwraps the canonical `std.result.Result` success
+payload. An error returns early from the enclosing Result function, which must
+use the same error type. Its success type may differ. This composes with typed
+JSON decoding as shown in [Working with JSON](../json/#decode-a-typed-configuration).
+Existing explicit matches and `try { ... } catch ...` remain supported.
