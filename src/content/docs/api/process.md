@@ -4,7 +4,7 @@ title: "std.process"
 
 Child processes and process hooks. Import this module with `import process from "std.process"`.
 
-The declarations below describe the v1.1.0 standard library. Names were checked for import with the macOS ARM64 v1.1.0 release; individual operations and other platforms may have different validation coverage.
+The declarations below describe the v1.2.0-rc.2 standard library. Names were checked for import with the macOS ARM64 v1.2.0-rc.2 release candidate; individual operations and other platforms may have different validation coverage.
 
 ## Exported declarations
 
@@ -14,6 +14,10 @@ type UncaughtExceptionHandler = func(any, string) -> void
 func onUncaughtException(handler: UncaughtExceptionHandler) -> bool
 
 func spawn(executable: string, arguments: [string], workingDirectory: string) -> ChildProcess
+
+func spawnWithEnvironment(executable: string, arguments: [string], workingDirectory: string, environment: [string]) -> ChildProcess
+
+func spawnWithEnvironmentChanges(executable: string, arguments: [string], workingDirectory: string, removeEnvironment: [string], environment: [string]) -> ChildProcess
 
 func readStdout(child: ChildProcess, maxBytes: int) -> Task<ReadResult>
 
@@ -42,6 +46,8 @@ Add a listener for failures from detached event-loop callbacks. Listeners run in
 ### Child lifecycle
 
 `spawn` starts an executable with explicit arguments. An empty `workingDirectory` inherits the current directory. Read stdout and stderr independently; each read returns a task whose `ReadResult` distinguishes data from end of stream. `writeStdin` writes all bytes, and `closeStdin` signals the end of input after awaited writes. `wait` returns the exit status; a signal termination returns 128 plus its signal number. `close` releases the handle and cancels outstanding operations.
+
+`spawnWithEnvironment` applies child-only `NAME=value` overrides after inheriting the current environment. `spawnWithEnvironmentChanges` first removes the named inherited variables, then applies the child-only overrides.
 
 This Unix example exchanges one byte sequence with a child and waits for its exit:
 

@@ -4,7 +4,7 @@ title: "std.process"
 
 导入方式：`import process from "std.process"`。
 
-以下声明对应 v1.1.0 标准库，并已使用 macOS ARM64 v1.1.0 发行包检查导入。导入检查不代表每个操作或其他平台均已验证。
+以下声明对应 v1.2.0-rc.2 候选版标准库，并已使用 macOS ARM64 v1.2.0-rc.2 候选版检查导入。导入检查不代表每个操作或其他平台均已验证。
 
 ## 导出声明
 
@@ -14,6 +14,10 @@ type UncaughtExceptionHandler = func(any, string) -> void
 func onUncaughtException(handler: UncaughtExceptionHandler) -> bool
 
 func spawn(executable: string, arguments: [string], workingDirectory: string) -> ChildProcess
+
+func spawnWithEnvironment(executable: string, arguments: [string], workingDirectory: string, environment: [string]) -> ChildProcess
+
+func spawnWithEnvironmentChanges(executable: string, arguments: [string], workingDirectory: string, removeEnvironment: [string], environment: [string]) -> ChildProcess
 
 func readStdout(child: ChildProcess, maxBytes: int) -> Task<ReadResult>
 
@@ -42,6 +46,8 @@ func close(child: ChildProcess) -> bool
 ### 子进程生命周期
 
 `spawn` 使用明确的可执行文件和参数启动子进程。`workingDirectory` 为空字符串时继承当前目录。标准输出与标准错误需要分别读取；每次读取返回一个任务，其 `ReadResult` 区分字节数据与流结束。`writeStdin` 写入全部字节，已等待的写入完成后可用 `closeStdin` 结束输入。`wait` 返回退出状态；因信号退出时返回 128 加信号编号。`close` 释放句柄并取消未完成的操作。
+
+`spawnWithEnvironment` 在继承当前环境后为子进程覆盖 `NAME=value` 项。`spawnWithEnvironmentChanges` 会先移除指定的继承变量，再设置仅作用于子进程的覆盖值。
 
 下面的 Unix 示例与子进程交换一段字节并等待退出：
 
