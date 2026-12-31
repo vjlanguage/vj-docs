@@ -1,0 +1,8 @@
+{
+  "manifestVersion": 1,
+  "name": "exampleApp",
+  "version": "1.0.0",
+  "entry": "src/main.vj",
+  "exports": { ".": "src/main.vj" },
+  "dependencies": { "backendBoot": "0.1.4" }
+}

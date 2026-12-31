@@ -1,0 +1,15 @@
+import { ShutdownResult } from "std.http"
+import { JsonValue } from "std.jsonValue"
+import boot from "backendBoot"
+import { Context, Next, Outcome } from "backendBoot"
+import { response } from "backendBoot/response"
+
+async func hello(context: Context, _next: Next) -> Outcome {
+    return response(context).status(201).json({id: 123, name: "Alice", items: [1, 2]})
+}
+
+async func main() -> void {
+    let app = boot.createApp().get("/users", hello)
+    let server = await app.listen(3000, "127.0.0.1")
+    let _ = await server.closed()
+}
