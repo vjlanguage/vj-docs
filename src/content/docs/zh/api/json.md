@@ -4,7 +4,7 @@ title: "std.json"
 
 导入方式：`import json from "std.json"`。
 
-以下声明对应 v1.1.0 标准库，并已使用 macOS ARM64 v1.1.0 发行包检查导入。导入检查不代表每个操作或其他平台均已验证。
+以下声明对应 v1.2.0-rc.3 标准库，并已使用 macOS ARM64 v1.2.0-rc.3 候选发行包检查导入。导入检查不代表每个操作或其他平台均已验证。
 
 ## 导出声明
 
@@ -108,9 +108,7 @@ func nodeType(value: JsonValue) -> string
 
 返回用于诊断和框架代码的稳定 JSON 节点类型。
 
-## 语法简化预览
-
-VJ v1.2.0-rc.2 开发版本新增以下 API，与上面的 v1.1.0 声明分开列出。
+## 其他声明
 
 ```vj
 func decode<T>(value: JsonValue, defaults: JsonValue? = null) -> Result<T, string>

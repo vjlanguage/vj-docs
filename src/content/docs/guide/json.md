@@ -22,8 +22,6 @@ func main() -> int {
 
 ## Construct typed JSON
 
-Preview: VJ v1.2.0-rc.2 syntax-simplification development builds.
-
 At a `JsonValue` parameter, return, variable or field boundary, write an object
 or array directly. Nested values inherit the JSON context. Same-name properties
 use the local binding, and typed arrays convert as a whole:
@@ -59,8 +57,6 @@ payload. Prefer literals for ordinary unique-key construction.
 false, zero and empty strings retain their values. Defaults are shallow.
 
 ## Decode a typed configuration
-
-Preview: VJ v1.2.0-rc.2 syntax-simplification development builds.
 
 `json.decode<T>` returns `Result<T, string>`. Missing required fields and
 incompatible values produce an error with the field/index path. Missing nullable

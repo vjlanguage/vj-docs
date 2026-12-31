@@ -85,7 +85,7 @@ func main() -> int {
 }
 ```
 
-## Declaration defaults (preview)
+## Declaration defaults
 
 Preview: VJ v1.2.0-rc.2 syntax-simplification development builds.
 Missing keys and out-of-range elements select a lazy default. Present null,

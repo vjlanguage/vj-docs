@@ -4,7 +4,7 @@ title: "std.json"
 
 JSON. Import this module with `import json from "std.json"`.
 
-The declarations below describe the v1.1.0 standard library. Names were checked for import with the macOS ARM64 v1.1.0 release; individual operations and other platforms may have different validation coverage.
+The declarations below describe the v1.2.0-rc.3 standard library. Names were checked for import with the macOS ARM64 v1.2.0-rc.3 release candidate; individual operations and other platforms may have different validation coverage.
 
 ## Exported declarations
 
@@ -108,10 +108,7 @@ Read a nested object field. Non-object values map to an empty object.
 
 Return the stable JSON node kind used by diagnostics and framework code.
 
-## Syntax simplification preview
-
-VJ v1.2.0-rc.2 development builds add these APIs. They are separate from the
-v1.1.0 declarations above.
+## Additional declarations
 
 ```vj
 func decode<T>(value: JsonValue, defaults: JsonValue? = null) -> Result<T, string>

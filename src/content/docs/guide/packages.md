@@ -4,7 +4,7 @@ sidebar:
   order: 20
 ---
 
-VJ v1.1.0 ships `bin/vjpm`. The package manager resolves a project's complete dependency graph before installing it and records the result in `vj.lock`. Use the independent registry at [packages.vjlang.com](https://packages.vjlang.com/) to discover published packages.
+VJ v1.2.0-rc.3 ships `bin/vjpm`. The package manager resolves a project's complete dependency graph before installing it and records the result in `vj.lock`. Use the independent registry at [packages.vjlang.com](https://packages.vjlang.com/) to discover published packages.
 
 ## Install a registry package
 
@@ -21,7 +21,7 @@ Declare direct dependencies in the project's `vj.json`. Registry dependencies us
 }
 ```
 
-VJPM v1.1.0 uses the VJ registry and its trusted artifact origin by default. Set these values when you use a different registry; each must be an HTTPS origin with no path, and the artifact origin must match the host used for package redirects.
+VJPM v1.2.0-rc.3 uses the VJ registry and its trusted artifact origin by default. Set these values when you use a different registry; each must be an HTTPS origin with no path, and the artifact origin must match the host used for package redirects.
 
 ```sh
 vjpm install

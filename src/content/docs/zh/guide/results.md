@@ -25,7 +25,7 @@ func main() -> int {
 }
 ```
 
-## 向上传递错误（预览）
+## 向上传递错误
 
 预览：VJ v1.2.0-rc.2 语法简化开发版本。
 `let value = try operation()` 解包标准 `std.result.Result` 的成功值；

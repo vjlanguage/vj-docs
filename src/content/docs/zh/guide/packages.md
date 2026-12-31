@@ -4,7 +4,7 @@ sidebar:
   order: 20
 ---
 
-VJ v1.1.0 随发行包提供 `bin/vjpm`。包管理器会先解析项目的完整依赖图，再安装并写入 `vj.lock`。可在独立 registry [packages.vjlang.com](https://packages.vjlang.com/) 查找已发布的包。
+VJ v1.2.0-rc.3 随发行包提供 `bin/vjpm`。包管理器会先解析项目的完整依赖图，再安装并写入 `vj.lock`。可在独立 registry [packages.vjlang.com](https://packages.vjlang.com/) 查找已发布的包。
 
 ## 安装 registry 包
 
@@ -21,7 +21,7 @@ VJ v1.1.0 随发行包提供 `bin/vjpm`。包管理器会先解析项目的完�
 }
 ```
 
-VJPM v1.1.0 默认使用 VJ registry 及其可信产物 origin。使用其他 registry 时再设置这两个值；它们都必须是无路径的 HTTPS origin，且产物 origin 必须与包下载重定向的主机一致。
+VJPM v1.2.0-rc.3 默认使用 VJ registry 及其可信产物 origin。使用其他 registry 时再设置这两个值；它们都必须是无路径的 HTTPS origin，且产物 origin 必须与包下载重定向的主机一致。
 
 ```sh
 vjpm install

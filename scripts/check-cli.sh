@@ -12,10 +12,6 @@ cd "$work"
 [[ "$("$vj" run hello.vjp)" == 'Hello, VJ!' ]]
 "$vj" build hello.vj --emit executable -o hello
 [[ "$(./hello)" == 'Hello, VJ!' ]]
-if "$vj" build-info --json | grep -q '"llvmAvailable":true'; then
-  "$vj" build hello.vj --emit executable --aot -o hello-aot
-  [[ "$(./hello-aot)" == 'Hello, VJ!' ]]
-else
-  echo 'SKIP AOT smoke: LLVM backend unavailable for this release target'
-fi
+"$vj" build hello.vj --emit executable --aot -o hello-aot
+[[ "$(./hello-aot)" == 'Hello, VJ!' ]]
 printf 'PASS check, checked program, executable and AOT executable\n'

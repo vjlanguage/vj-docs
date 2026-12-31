@@ -6,7 +6,7 @@ sidebar:
 
 欢迎使用 VJ Language。这里介绍如何安装 VJ、编写程序并查阅标准库。
 
-**文档对应发行版：** v1.1.0，支持 Linux 和 macOS。最新已发布版本请查看 [GitHub Releases](https://github.com/vjlanguage/vj-language/releases)。
+**文档对应候选版：** v1.2.0-rc.3，支持 Linux 和 macOS。最新已发布版本请查看 [GitHub Releases](https://github.com/vjlanguage/vj-language/releases/tag/v1.2.0-rc.3)。
 
 AI 智能体可通过 [llms.txt](../llms.txt) 查找全部 Markdown 文档，也可以获取[完整文档文本](../llms-full.txt)。
 
@@ -16,4 +16,4 @@ AI 智能体可通过 [llms.txt](../llms.txt) 查找全部 Markdown 文档，也
 - [查阅 API](./api/)
 - [使用 `vjpm` 安装包](./guide/packages/)
 
-[GitHub 发行页](https://github.com/vjlanguage/vj-language/releases) · [项目官网](https://vjlang.com/)
+[GitHub 发行页](https://github.com/vjlanguage/vj-language/releases/tag/v1.2.0-rc.3) · [项目官网](https://vjlang.com/)

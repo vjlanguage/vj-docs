@@ -38,6 +38,7 @@ jobs:
           export VJ_BIN="$PWD/vj-${release}-linux-x86_64/bin/vj"
           bash scripts/check-examples.sh
           bash scripts/check-development-examples.sh
+          bash scripts/check-preview-examples.sh
           bash scripts/check-cli.sh
           node scripts/check-api.mjs
       - uses: actions/upload-pages-artifact@v3

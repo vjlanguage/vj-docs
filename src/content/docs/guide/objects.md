@@ -25,7 +25,7 @@ func main() -> int {
 
 `object.keys(settings)` returns the keys in insertion order, and `object.keyCount(settings)` returns their count. `object.asObject(value)` converts a dynamic value to an object.
 
-## Computed keys and composition (preview)
+## Computed keys and composition
 
 Preview: VJ v1.2.0-rc.2 syntax-simplification development builds.
 Use `[expression]: value` for a computed string key. Key/value expressions run

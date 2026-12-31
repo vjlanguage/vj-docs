@@ -28,8 +28,8 @@ VJ Language binaries and checksums are available from [GitHub Releases](https://
 
 Apache-2.0; see [LICENSE](LICENSE).
 
-Syntax simplification examples under `examples/preview/` target the qualified
-v1.2.0-rc.2 development compiler. Run `VJ_BIN=/absolute/path/to/vj bash
+Syntax simplification examples under `examples/preview/` target the published
+v1.2.0-rc.3 candidate compiler. Run `VJ_BIN=/absolute/path/to/vj bash
 scripts/check-preview-examples.sh` with that artifact before publishing changes
 to their guide sections. The release example/API checks continue to target the
 version declared in `api/index.md`.
