@@ -17,17 +17,37 @@ Declare direct dependencies in the project's `vj.json`. Registry dependencies us
   "version": "1.0.0",
   "entry": "src/main.vj",
   "exports": { ".": "src/main.vj" },
-  "dependencies": { "backendBoot": "0.1.2" }
+  "dependencies": { "backendBoot": "0.1.4" }
 }
 ```
 
-For RC3, [backendBoot 0.1.2](https://packages.vjlang.com/package/backendBoot) supports macOS ARM64 and Linux x86-64. [vj-agent 0.2.7](https://packages.vjlang.com/package/vj-agent) and its companion packages also support Linux ARM64. Select a package built for your toolchain version and target.
+For RC3, [backendBoot 0.1.4](https://packages.vjlang.com/package/backendBoot) supports macOS ARM64 and Linux x86-64. [vj-agent 0.2.7](https://packages.vjlang.com/package/vj-agent) and its companion packages also support Linux ARM64. Select a package built for your toolchain version and target.
 
 VJPM v1.2.0-rc.3 uses the VJ registry and its trusted artifact origin by default. Set these values when you use a different registry; each must be an HTTPS origin with no path, and the artifact origin must match the host used for package redirects.
 
 ```sh
 vjpm install
 vjpm install --frozen
+```
+
+Pass the object directly to `.json()` in `src/main.vj`. With the RC3 binary package, import `JsonValue` and the `ShutdownResult` returned by `server.closed()` by name.
+
+```vj
+import { ShutdownResult } from "std.http"
+import { JsonValue } from "std.jsonValue"
+import boot from "backendBoot"
+import { Context, Next, Outcome } from "backendBoot"
+import { response } from "backendBoot/response"
+
+async func hello(context: Context, _next: Next) -> Outcome {
+    return response(context).status(201).json({id: 123, name: "Alice", items: [1, 2]})
+}
+
+async func main() -> void {
+    let app = boot.createApp().get("/users", hello)
+    let server = await app.listen(3000, "127.0.0.1")
+    let _ = await server.closed()
+}
 ```
 
 For a custom registry, configure both origins before installing:
