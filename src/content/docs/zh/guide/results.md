@@ -27,7 +27,6 @@ func main() -> int {
 
 ## 向上传递错误
 
-预览：VJ v1.2.0-rc.2 语法简化开发版本。
 `let value = try operation()` 解包标准 `std.result.Result` 的成功值；
 错误会从外围的 Result 函数提前返回，两者错误类型必须一致，成功类型可以不同。
 可与 [JSON 类型解码](../json/#解码为配置类型) 组合使用。原有显式 match

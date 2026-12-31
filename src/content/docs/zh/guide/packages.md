@@ -17,9 +17,11 @@ VJ v1.2.0-rc.3 随发行包提供 `bin/vjpm`。包管理器会先解析项目的
   "version": "1.0.0",
   "entry": "src/main.vj",
   "exports": { ".": "src/main.vj" },
-  "dependencies": { "backendBoot": "0.1.1" }
+  "dependencies": { "backendBoot": "0.1.2" }
 }
 ```
+
+RC3 的 [backendBoot 0.1.2](https://packages.vjlang.com/package/backendBoot) 支持 macOS ARM64 和 Linux x86-64。[vj-agent 0.2.7](https://packages.vjlang.com/package/vj-agent) 及其配套包还支持 Linux ARM64。请按所用工具链版本和目标平台选择包。
 
 VJPM v1.2.0-rc.3 默认使用 VJ registry 及其可信产物 origin。使用其他 registry 时再设置这两个值；它们都必须是无路径的 HTTPS origin，且产物 origin 必须与包下载重定向的主机一致。
 

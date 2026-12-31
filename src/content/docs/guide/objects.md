@@ -27,7 +27,6 @@ func main() -> int {
 
 ## Computed keys and composition
 
-Preview: VJ v1.2.0-rc.2 syntax-simplification development builds.
 Use `[expression]: value` for a computed string key. Key/value expressions run
 once in source order. Spread is shallow; later fields replace earlier values
 while retaining insertion order. `object.fromEntries` builds an object from an

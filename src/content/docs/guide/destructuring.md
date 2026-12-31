@@ -87,7 +87,6 @@ func main() -> int {
 
 ## Declaration defaults
 
-Preview: VJ v1.2.0-rc.2 syntax-simplification development builds.
 Missing keys and out-of-range elements select a lazy default. Present null,
 false, zero and empty strings retain their values. The initializer runs once.
 Defaults run in pattern order and can use preceding or outer bindings.

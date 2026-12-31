@@ -32,4 +32,10 @@ const full = await readFile('dist/llms-full.txt', 'utf8');
 for (const link of links) {
   if (!full.includes(`Source: ${link}\n`)) throw new Error(`Missing full-text page: ${link}`);
 }
-console.log(`Checked ${links.length} indexed Markdown pages and the full text`);
+const api = await readFile('dist/api/index.md', 'utf8');
+const release = api.match(/bundled with (v\d+\.\d+\.\d+(?:-rc\.\d+)?)\./)?.[1];
+if (!release) throw new Error('Missing documented VJ release');
+for (const match of full.matchAll(/\bv\d+\.\d+\.\d+(?:-rc\.\d+)?\b/g)) {
+  if (match[0] !== release) throw new Error(`Unexpected toolchain version ${match[0]} in ${release} documentation`);
+}
+console.log(`Checked ${links.length} indexed Markdown pages and the full text for ${release}`);
