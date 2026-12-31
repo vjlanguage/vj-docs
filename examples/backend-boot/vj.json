@@ -4,5 +4,5 @@
   "version": "1.0.0",
   "entry": "src/main.vj",
   "exports": { ".": "src/main.vj" },
-  "dependencies": { "backendBoot": "0.1.4" }
+  "dependencies": { "backend-boot": "0.1.5" }
 }

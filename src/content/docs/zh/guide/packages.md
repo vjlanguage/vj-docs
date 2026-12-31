@@ -17,11 +17,11 @@ VJ v1.2.0-rc.3 随发行包提供 `bin/vjpm`。包管理器会先解析项目的
   "version": "1.0.0",
   "entry": "src/main.vj",
   "exports": { ".": "src/main.vj" },
-  "dependencies": { "backendBoot": "0.1.4" }
+  "dependencies": { "backend-boot": "0.1.5" }
 }
 ```
 
-RC3 的 [backendBoot 0.1.4](https://packages.vjlang.com/package/backendBoot) 支持 macOS ARM64 和 Linux x86-64。[vj-agent 0.2.7](https://packages.vjlang.com/package/vj-agent) 及其配套包还支持 Linux ARM64。请按所用工具链版本和目标平台选择包。
+RC3 的 [backend-boot 0.1.5](https://packages.vjlang.com/package/backend-boot) 支持 macOS ARM64 和 Linux x86-64。[vj-agent 0.2.7](https://packages.vjlang.com/package/vj-agent) 及其配套包还支持 Linux ARM64。请按所用工具链版本和目标平台选择包。
 
 VJPM v1.2.0-rc.3 默认使用 VJ registry 及其可信产物 origin。使用其他 registry 时再设置这两个值；它们都必须是无路径的 HTTPS origin，且产物 origin 必须与包下载重定向的主机一致。
 
@@ -30,14 +30,12 @@ vjpm install
 vjpm install --frozen
 ```
 
-在 `src/main.vj` 中直接把对象传给 `.json()`。RC3 二进制包需要按名称导入 `JsonValue` 和 `server.closed()` 返回的 `ShutdownResult`。
+在 `src/main.vj` 中直接把对象传给 `.json()`。
 
 ```vj
-import { ShutdownResult } from "std.http"
-import { JsonValue } from "std.jsonValue"
-import boot from "backendBoot"
-import { Context, Next, Outcome } from "backendBoot"
-import { response } from "backendBoot/response"
+import boot from "backend-boot"
+import { Context, Next, Outcome } from "backend-boot"
+import { response } from "backend-boot/response"
 
 async func hello(context: Context, _next: Next) -> Outcome {
     return response(context).status(201).json({id: 123, name: "Alice", items: [1, 2]})

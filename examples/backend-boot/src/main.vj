@@ -1,8 +1,6 @@
-import { ShutdownResult } from "std.http"
-import { JsonValue } from "std.jsonValue"
-import boot from "backendBoot"
-import { Context, Next, Outcome } from "backendBoot"
-import { response } from "backendBoot/response"
+import boot from "backend-boot"
+import { Context, Next, Outcome } from "backend-boot"
+import { response } from "backend-boot/response"
 
 async func hello(context: Context, _next: Next) -> Outcome {
     return response(context).status(201).json({id: 123, name: "Alice", items: [1, 2]})
