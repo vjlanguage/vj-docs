@@ -4,7 +4,7 @@ sidebar:
   order: 2
 ---
 
-从 [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=vj-lang.vj-language) 安装 **VJ Language 0.2.168**。Marketplace 提供 macOS Apple 芯片、Linux x64 和 Linux ARM64 的平台安装包。
+从 [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=vj-lang.vj-language) 安装 **VJ Language 0.2.169**。Marketplace 提供 macOS Apple 芯片、Linux x64 和 Linux ARM64 的平台安装包。
 
 另行安装 VJ 工具链，打开包含 `.vj` 文件的项目，并选择该项目使用的编译器。如果自动发现选中了其他安装，请将 `vj.compiler.path` 设置为 `bin/vj` 的绝对路径。修改设置后无需重启编辑器，后续诊断会使用新路径。
 
