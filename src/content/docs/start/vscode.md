@@ -4,7 +4,7 @@ sidebar:
   order: 2
 ---
 
-Install **VJ Language 0.2.167** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=vj-lang.vj-language). The Marketplace supplies platform packages for macOS Apple silicon, Linux x64 and Linux ARM64.
+Install **VJ Language 0.2.168** from the [Visual Studio Marketplace](https://marketplace.visualstudio.com/items?itemName=vj-lang.vj-language). The Marketplace supplies platform packages for macOS Apple silicon, Linux x64 and Linux ARM64.
 
 Install the VJ toolchain separately, open a project containing `.vj` files, and select the compiler used by that project. Set `vj.compiler.path` to the absolute path of `bin/vj` when automatic discovery selects another installation. Restarting the editor is not required after changing the setting; later diagnostics use the new path.
 
